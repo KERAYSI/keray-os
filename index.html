@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KRS virtual pc · 浏览器里的 Windows 11 专业版</title>
+<meta name="description" content="KRS virtual pc —— 基于 Fluent 设计的 Cloud PC 体验站。浏览器即开即用，零依赖、可部署在 GitHub Pages 或 Cloudflare Pages，支持接入真实 Windows 11 主机。">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/base.css?v=20261206b">
+<link rel="stylesheet" href="assets/css/landing.css?v=20261206b">
+</head>
+<body class="landing">
+
+<div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
+
+<header class="nav">
+  <a class="brand" href="index.html">
+    <span class="brand-mark" aria-hidden="true">
+      <i></i><i></i><i></i><i></i>
+    </span>
+    <span class="brand-text">KRS<em>virtual pc</em></span>
+  </a>
+  <nav class="nav-links">
+    <a href="#features">功能</a>
+    <a href="#apps">内置应用</a>
+    <a href="#deploy">免费部署</a>
+    <a href="#real">真实主机</a>
+  </nav>
+  <div class="nav-cta">
+    <a class="btn btn-ghost" href="desktop.html">在线体验</a>
+    <a class="btn btn-primary" href="desktop.html" data-boot>启动云电脑</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="pill"><span class="dot"></span>Windows 11 专业版 · Fluent 体验环境</div>
+      <h1>把你的桌面<br>放进浏览器</h1>
+      <p class="lede">
+        KRS virtual pc 是一套可自托管的 Cloud PC 前端：居中任务栏、亚克力窗口、开始菜单、虚拟文件系统与终端，
+        全部由原生 HTML / CSS / JS 构建，<strong>零依赖、零构建、可免费部署</strong>。
+        注册后你的虚拟磁盘与设置只存在本机浏览器，按账号彼此隔离。
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary btn-lg" href="desktop.html" data-boot>进入云电脑 <kbd>Win</kbd></a>
+        <a class="btn btn-soft btn-lg" href="#deploy">看部署方案</a>
+      </div>
+      <ul class="hero-meta">
+        <li><b>0</b><span>第三方依赖</span></li>
+        <li><b>≈1s</b><span>首屏加载</span></li>
+        <li><b>¥0</b><span>托管费用</span></li>
+      </ul>
+    </div>
+
+    <div class="hero-visual" aria-hidden="true">
+      <div class="monitor">
+        <div class="monitor-screen">
+          <div class="mini-desktop">
+            <div class="mini-wall"></div>
+            <div class="mini-icons">
+              <span class="mi"></span><span class="mi"></span><span class="mi"></span><span class="mi"></span>
+            </div>
+            <div class="mini-win mini-win-a">
+              <div class="mini-bar"><i></i><i></i><i></i></div>
+              <div class="mini-lines"><span></span><span></span><span></span><span></span></div>
+            </div>
+            <div class="mini-win mini-win-b">
+              <div class="mini-bar"><i></i><i></i><i></i></div>
+              <div class="mini-tiles"><span></span><span></span><span></span><span></span></div>
+            </div>
+            <div class="mini-taskbar"><span></span><span></span><span></span><span></span><span></span></div>
+          </div>
+        </div>
+        <div class="monitor-stand"></div>
+      </div>
+      <div class="float-card fc-1"><span class="fc-ico">⚙</span><div><b>设置</b><small>个性化 · 系统</small></div></div>
+      <div class="float-card fc-2"><span class="fc-ico">🖥</span><div><b>此电脑</b><small>虚拟磁盘 · 按账号隔离</small></div></div>
+    </div>
+  </section>
+
+  <section id="features" class="section">
+    <div class="section-head">
+      <h2>不是一张截图，是真的能点</h2>
+      <p>窗口可拖动、可最大化、可最小化到任务栏；设置会保存；文件真的能新建和读取。</p>
+    </div>
+    <div class="grid-3">
+      <article class="card">
+        <div class="card-ico">🪟</div>
+        <h3>Fluent 窗口系统</h3>
+        <p>亚克力标题栏、8px 圆角、焦点阴影、双击最大化和右下角缩放，触屏同样可用。</p>
+      </article>
+      <article class="card">
+        <div class="card-ico">🗂</div>
+        <h3>虚拟文件系统</h3>
+        <p>此电脑 / 桌面 / 文档 / 下载四个位置，新建、重命名、删除都落在浏览器本地存储里。</p>
+      </article>
+      <article class="card">
+        <div class="card-ico">⌨️</div>
+        <h3>可用终端</h3>
+        <p>PowerShell 风格提示符，支持 dir、cd、type、echo、winver、neofetch 等命令。</p>
+      </article>
+      <article class="card">
+        <div class="card-ico">🎨</div>
+        <h3>主题与壁纸</h3>
+        <p>浅色 / 深色一键切换，四套抽象壁纸随系统强调色变化，设置即时生效并持久化。</p>
+      </article>
+      <article class="card">
+        <div class="card-ico">👤</div>
+        <h3>本机账号</h3>
+        <p>注册与登录、独立数据域、导出导入备份与删号清空，全部在浏览器里完成，不依赖后端。</p>
+      </article>
+      <article class="card">
+        <div class="card-ico">📱</div>
+        <h3>手机横屏也像电脑</h3>
+        <p>旋转横屏自动压缩布局，开启「触控板」后用手指移动光标，轻点左键、长按右键，配虚拟键盘输入。</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="apps" class="section section-alt">
+    <div class="section-head">
+      <h2>预装应用</h2>
+      <p>开箱即用，全部离线运行，不请求任何第三方接口。</p>
+    </div>
+    <div class="app-strip">
+      <div class="app-chip"><span>🖥</span><div><b>此电脑</b><small>文件管理</small></div></div>
+      <div class="app-chip"><span>📝</span><div><b>记事本</b><small>纯文本编辑</small></div></div>
+      <div class="app-chip"><span>⌨️</span><div><b>终端</b><small>模拟 Shell</small></div></div>
+      <div class="app-chip"><span>⚙️</span><div><b>设置</b><small>主题 · 账户 · 系统</small></div></div>
+      <div class="app-chip"><span>🌐</span><div><b>浏览器</b><small>书签与网关</small></div></div>
+      <div class="app-chip"><span>ℹ️</span><div><b>关于</b><small>版本信息</small></div></div>
+    </div>
+  </section>
+
+  <section id="deploy" class="section">
+    <div class="section-head">
+      <h2>三分钟上线，全程 0 元</h2>
+      <p>推荐 GitHub Pages：公开仓库 + GitHub Actions，push 即发布，不需要 Token、不需要绑卡。</p>
+    </div>
+    <ol class="steps">
+      <li>
+        <span class="step-n">1</span>
+        <div><h3>推到 GitHub</h3><p>把 <code>krs-virtual-pc/</code> 目录推到任意 public 仓库，仓库自带 <code>.github/workflows/pages.yml</code>。</p></div>
+      </li>
+      <li>
+        <span class="step-n">2</span>
+        <div><h3>开启 Pages</h3><p> Settings → Pages → Source 选 <b>GitHub Actions</b>；之后每次 push 自动构建发布。</p></div>
+      </li>
+      <li>
+        <span class="step-n">3</span>
+        <div><h3>换成自己的域名（可选）</h3><p>也可以配 <code>CLOUDFLARE_API_TOKEN</code> 与 <code>CLOUDFLARE_ACCOUNT_ID</code>，让 <code>cloudflare.yml</code> 把同一份代码发到 <code>pages.dev</code>。</p></div>
+      </li>
+    </ol>
+    <div class="deploy-note">
+      <b>本地预览：</b>
+      <pre><code>python3 -m http.server 8000</code></pre>
+    </div>
+  </section>
+
+  <section id="real" class="section section-alt">
+    <div class="section-head">
+      <h2>想要真的 Windows 11？</h2>
+      <p>这一页是界面与交互层，跑在静态托管上——它不能执行 Windows 二进制。真实算力需要一台主机，下面是最省钱的做法。</p>
+    </div>
+    <div class="real-grid">
+      <article class="card card-wide">
+        <h3>方案 A · 自有机房（推荐，长期 0 元）</h3>
+        <p>一台常开的 Windows 11 专业版电脑（家里旧笔记本即可）开启远程桌面，用 Cloudflare Tunnel 把 RDP 网关藏进隧道，不暴露公网 IP，也不需要公网端口。</p>
+        <ul class="ticks">
+          <li>Cloudflare Tunnel 免费，自带域名与证书</li>
+          <li>Guacamole 做网页化 RDP / VNC 网关，浏览器直接连</li>
+          <li>访问口令 + Cloudflare Access 双重校验</li>
+        </ul>
+      </article>
+      <article class="card card-wide">
+        <h3>方案 B · 免费试用云主机</h3>
+        <p>Oracle Cloud Always Free、AWS / Azure 试用额度可以开 Windows 实例，但需绑卡、有期限，Windows 授权另计，不属于真正长期免费。</p>
+        <ul class="ticks">
+          <li>适合短期演示，不适合长期挂着</li>
+          <li>需要自行处理 RDP 安全组与授权</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="cta-final">
+    <div>
+      <h2>现在就能开一台</h2>
+      <p>注册一个本机账号，或者直接游客进入——数据都只留在你自己的浏览器里。</p>
+    </div>
+    <a class="btn btn-primary btn-lg" href="desktop.html" data-boot>启动 KRS virtual pc</a>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot-brand">
+    <span class="brand-mark small" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    <span>KRS virtual pc</span>
+  </div>
+  <p>非微软官方产品。Windows 及相关名称为 Microsoft Corporation 的商标，本站仅作界面体验与技术演示用途。</p>
+  <p class="foot-links"><a href="desktop.html">在线体验</a><a href="#deploy">部署文档</a><a href="#real">真实主机接入</a><a href="legal/terms.html">用户协议</a><a href="legal/privacy.html">隐私说明</a></p>
+</footer>
+
+<script src="assets/js/landing.js?v=20261206b" defer></script>
+</body>
+</html>
