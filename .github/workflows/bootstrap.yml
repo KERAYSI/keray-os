@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
     paths:
+      - '_bs/**'
       - '.github/workflows/bootstrap.yml'
   workflow_dispatch:
 
@@ -16,22 +17,21 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Download and unpack site bundle
-        env:
-          SRC: https://aka.doubaocdn.com/s/xHs5zvIZaO
+      - name: Assemble, verify and import source
         run: |
-          set -euxo pipefail
-          code=$(curl -sSL -A "Mozilla/5.0" -o /tmp/site.zip -w "%{http_code}" "$SRC")
-          echo "http=$code size=$(stat -c%s /tmp/site.zip)"
-          rm -rf /tmp/site && mkdir -p /tmp/site
-          unzip -oq /tmp/site.zip -d /tmp/site
-          find /tmp/site -maxdepth 2 | head -40
-          rsync -a --exclude '.git' /tmp/site/ ./
+          set -euo pipefail
+          n=$(ls -1 _bs/*.b64 2>/dev/null | wc -l)
+          echo "parts=$n"
+          if [ "$n" -lt 6 ]; then
+            echo "payload incomplete, skip import"
+            exit 0
+          fi
+          cat _bs/*.b64 | base64 -d > /tmp/payload.tgz
+          ls -l /tmp/payload.tgz
+          echo "231e54f58195d9a99dfc6edfe556dc7a  /tmp/payload.tgz" | md5sum -c -
+          tar xzf /tmp/payload.tgz -C .
           ls -la assets/js assets/css
-
-      - name: Commit source into repository
-        run: |
-          set -euxo pipefail
+          rm -rf _bs
           git config user.name "krs-bootstrap"
           git config user.email "krs-bootstrap@users.noreply.github.com"
           git add -A
