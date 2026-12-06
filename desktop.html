@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>KRS virtual pc — 桌面</title>
+<meta name="theme-color" content="#0b0d12">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/base.css?v=20261206b">
+<link rel="stylesheet" href="assets/css/desktop.css?v=20261206b">
+</head>
+<body class="desktop-body">
+
+<!-- ============ 登录 / 锁屏 ============ -->
+<section class="lock" id="lockScreen">
+  <div class="lock-bg" id="lockBg"></div>
+  <div class="lock-card">
+    <div class="lock-time"><span id="lockTime">--:--</span><small id="lockDate"></small></div>
+
+    <div class="lock-brand">
+      <span class="avatar tiny-lock" id="lockAvatar">K</span>
+      <div class="lock-brand-txt">
+        <h1>KRS virtual pc</h1>
+        <p class="lock-sub">Windows 11 专业版 · 界面体验环境</p>
+      </div>
+    </div>
+
+    <div class="acc-chips" id="accChips" hidden></div>
+
+    <div class="lock-tabs" role="tablist">
+      <button class="lt-tab is-on" type="button" data-tab="login" id="tabLogin">登录</button>
+      <button class="lt-tab" type="button" data-tab="signup" id="tabSignup">注册</button>
+    </div>
+
+    <form class="lock-form" id="loginForm" autocomplete="on" novalidate>
+      <div class="lock-field">
+        <span data-icon="user" data-icon-size="15"></span>
+        <input id="loginName" name="username" autocomplete="username" placeholder="用户名" spellcheck="false">
+      </div>
+      <div class="lock-field">
+        <span data-icon="lock" data-icon-size="15"></span>
+        <input id="loginPwd" name="password" type="password" autocomplete="current-password" placeholder="密码">
+        <button type="button" class="pwd-eye" id="pwdEye" aria-label="显示密码"><span data-icon="eye" data-icon-size="15"></span></button>
+      </div>
+      <p class="lock-err" id="loginErr" hidden></p>
+      <button class="btn btn-primary btn-block" type="submit" id="loginBtn">登录并启动</button>
+    </form>
+
+    <form class="lock-form" id="signupForm" autocomplete="on" novalidate hidden>
+      <div class="lock-field">
+        <span data-icon="user" data-icon-size="15"></span>
+        <input id="signupName" autocomplete="username" placeholder="用户名（2–16 位）" spellcheck="false">
+      </div>
+      <div class="lock-field">
+        <span data-icon="lock" data-icon-size="15"></span>
+        <input id="signupPwd" type="password" autocomplete="new-password" placeholder="密码（至少 6 位）">
+      </div>
+      <div class="lock-field">
+        <span data-icon="lock" data-icon-size="15"></span>
+        <input id="signupPwd2" type="password" autocomplete="new-password" placeholder="再次输入密码">
+      </div>
+      <label class="lock-agree">
+        <input type="checkbox" id="agreeBox">
+        <span>我已阅读并同意 <a href="legal/terms.html" target="_blank" rel="noopener">用户协议</a> 与 <a href="legal/privacy.html" target="_blank" rel="noopener">隐私说明</a>；理解本站是演示性质的界面环境，不对数据丢失、真实算力与可用性作出承诺。</span>
+      </label>
+      <p class="lock-err" id="signupErr" hidden></p>
+      <button class="btn btn-primary btn-block" type="submit" id="signupBtn">创建账号并进入</button>
+    </form>
+
+    <div class="lock-alt">
+      <button class="lock-guest" type="button" id="guestBtn">游客模式进入</button>
+      <span class="lock-alt-hint">不建账号，数据同样只存本机</span>
+    </div>
+
+    <p class="lock-note">账号、密码与文件均保存在这台设备的浏览器（localStorage）里，不上传服务器；换设备或清除站点数据即消失。请勿使用真实密码。</p>
+
+    <div class="lock-foot">
+      <button class="lock-mini" data-power="sleep"><span data-icon="power" data-icon-size="13"></span> 休眠</button>
+      <button class="lock-mini" id="lockTheme"><span data-icon="theme" data-icon-size="13"></span> 切换主题</button>
+      <a class="lock-mini" href="index.html">← 返回官网</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 桌面 ============ -->
+<div class="shell" id="shell" aria-hidden="true">
+
+  <main class="desktop" id="desktop" tabindex="-1">
+    <div class="wallpaper" id="wallpaper"></div>
+
+    <div class="icons" id="desktopIcons">
+      <button class="dicon" data-app="explorer" data-arg="this-pc">
+        <span class="dicon-img ico-pc" data-icon="pc" data-icon-size="26"></span><span class="dicon-label">此电脑</span>
+      </button>
+      <button class="dicon" data-app="recycle">
+        <span class="dicon-img ico-bin" data-icon="bin" data-icon-size="26"></span><span class="dicon-label">回收站</span>
+      </button>
+      <button class="dicon" data-app="notepad">
+        <span class="dicon-img ico-note" data-icon="note" data-icon-size="26"></span><span class="dicon-label">记事本</span>
+      </button>
+      <button class="dicon" data-app="terminal">
+        <span class="dicon-img ico-term" data-icon="term" data-icon-size="26"></span><span class="dicon-label">终端</span>
+      </button>
+      <button class="dicon" data-app="browser">
+        <span class="dicon-img ico-web" data-icon="web" data-icon-size="26"></span><span class="dicon-label">浏览器</span>
+      </button>
+      <button class="dicon" data-app="settings">
+        <span class="dicon-img ico-set" data-icon="set" data-icon-size="26"></span><span class="dicon-label">设置</span>
+      </button>
+      <button class="dicon" data-app="about">
+        <span class="dicon-img ico-info" data-icon="info" data-icon-size="26"></span><span class="dicon-label">关于</span>
+      </button>
+    </div>
+
+    <div class="win-layer" id="winLayer"></div>
+
+    <!-- 右键菜单 -->
+    <div class="ctx-menu" id="ctxMenu" hidden>
+      <button data-ctx="refresh"><span data-icon="refresh" data-icon-size="15"></span>刷新</button>
+      <button data-ctx="wallpaper"><span data-icon="wallpaper" data-icon-size="15"></span>更换壁纸</button>
+      <button data-ctx="theme"><span data-icon="theme" data-icon-size="15"></span>切换主题</button>
+      <button data-ctx="display"><span data-icon="set" data-icon-size="15"></span>显示设置</button>
+    </div>
+
+    <!-- 开始菜单 -->
+    <div class="start" id="startMenu" hidden>
+      <div class="start-search">
+        <span data-icon="search" data-icon-size="16"></span>
+        <input id="startSearch" type="search" placeholder="搜索应用、设置和文档">
+      </div>
+
+      <div class="start-block">
+        <div class="start-head"><b>已固定</b><button class="link-more" data-app="settings" data-arg="apps">所有应用 ›</button></div>
+        <div class="pinned" id="pinnedGrid">
+          <button class="pin" data-app="explorer" data-arg="this-pc"><span class="pin-img ico-pc" data-icon="pc" data-icon-size="19"></span><em>此电脑</em></button>
+          <button class="pin" data-app="notepad"><span class="pin-img ico-note" data-icon="note" data-icon-size="19"></span><em>记事本</em></button>
+          <button class="pin" data-app="terminal"><span class="pin-img ico-term" data-icon="term" data-icon-size="19"></span><em>终端</em></button>
+          <button class="pin" data-app="browser"><span class="pin-img ico-web" data-icon="web" data-icon-size="19"></span><em>浏览器</em></button>
+          <button class="pin" data-app="settings"><span class="pin-img ico-set" data-icon="set" data-icon-size="19"></span><em>设置</em></button>
+          <button class="pin" data-app="about"><span class="pin-img ico-info" data-icon="info" data-icon-size="19"></span><em>关于</em></button>
+          <button class="pin" data-app="explorer" data-arg="documents"><span class="pin-img ico-doc" data-icon="doc" data-icon-size="19"></span><em>文档</em></button>
+          <button class="pin" data-app="recycle"><span class="pin-img ico-bin" data-icon="bin" data-icon-size="19"></span><em>回收站</em></button>
+        </div>
+      </div>
+
+      <div class="start-block">
+        <div class="start-head"><b>推荐项</b></div>
+        <div class="reco" id="recoList">
+          <button class="reco-item" data-app="explorer" data-arg="documents"><span class="reco-ico ico-doc" data-icon="doc" data-icon-size="17"></span><div><b>欢迎使用 KRS.md</b><small>最近添加</small></div></button>
+          <button class="reco-item" data-app="about"><span class="reco-ico ico-info" data-icon="info" data-icon-size="17"></span><div><b>系统信息</b><small>Windows 11 专业版</small></div></button>
+          <button class="reco-item" data-app="settings" data-arg="personal"><span class="reco-ico ico-set" data-icon="set" data-icon-size="17"></span><div><b>个性化</b><small>壁纸与主题</small></div></button>
+        </div>
+      </div>
+
+      <div class="start-foot">
+        <button class="user-chip" id="userChip"><span class="avatar tiny"><span>K</span></span><b>KRS</b></button>
+        <button class="power" id="powerBtn" aria-label="电源"><span data-icon="power" data-icon-size="17"></span></button>
+      </div>
+    </div>
+
+    <!-- 任务栏 -->
+    <div class="taskbar" id="taskbar">
+      <div class="tb-center">
+        <button class="tb-btn tb-start" id="startBtn" aria-label="开始" aria-expanded="false">
+          <span class="win-logo"><i></i><i></i><i></i><i></i></span>
+        </button>
+        <button class="tb-btn" id="searchBtn" aria-label="搜索"><span class="tb-ico" data-icon="search" data-icon-size="20"></span></button>
+        <button class="tb-btn" id="taskViewBtn" aria-label="任务视图"><span class="tb-ico" data-icon="task" data-icon-size="20"></span></button>
+        <button class="tb-btn tb-app" data-app="explorer" data-arg="this-pc" aria-label="此电脑"><span class="tb-ico" data-icon="pc" data-icon-size="20"></span></button>
+        <button class="tb-btn tb-app" data-app="browser" aria-label="浏览器"><span class="tb-ico" data-icon="web" data-icon-size="20"></span></button>
+        <button class="tb-btn tb-app" data-app="notepad" aria-label="记事本"><span class="tb-ico" data-icon="note" data-icon-size="20"></span></button>
+        <button class="tb-btn tb-app" data-app="terminal" aria-label="终端"><span class="tb-ico" data-icon="term" data-icon-size="20"></span></button>
+        <button class="tb-btn tb-app" data-app="settings" aria-label="设置"><span class="tb-ico" data-icon="set" data-icon-size="20"></span></button>
+      </div>
+      <div class="tb-right">
+        <button class="tb-tray" id="trayBtn" aria-label="系统托盘">
+          <span title="网络" data-icon="wifi" data-icon-size="15"></span>
+          <span title="音量" data-icon="volume" data-icon-size="15"></span>
+          <span title="电池" data-icon="battery" data-icon-size="15"></span>
+        </button>
+        <button class="tb-clock" id="clockBtn">
+          <span id="tbTime">--:--</span>
+          <span id="tbDate">----/--/--</span>
+        </button>
+        <button class="tb-show-desktop" id="showDesktop" aria-label="显示桌面"></button>
+      </div>
+    </div>
+
+    <!-- 日历浮层 -->
+    <div class="flyout calendar" id="calFlyout" hidden>
+      <div class="cal-head"><b id="calMonth">--</b><span id="calTime"></span></div>
+      <div class="cal-grid" id="calGrid"></div>
+      <div class="cal-foot"><span class="dot"></span> KRS 日历 · 本地时间</div>
+    </div>
+
+    <!-- 系统托盘浮层 -->
+    <div class="flyout tray-panel" id="trayFlyout" hidden>
+      <button class="tray-row" data-tray="wifi"><span data-icon="wifi" data-icon-size="16"></span><b>KRS-Net 5G</b><small>已连接</small></button>
+      <div class="tray-row static"><span data-icon="volume" data-icon-size="16"></span><input type="range" min="0" max="100" value="62" id="volRange"><small id="volVal">62</small></div>
+      <div class="tray-row static"><span data-icon="battery" data-icon-size="16"></span><b>电池 86%</b><small>约 5 小时</small></div>
+      <div class="tray-row static"><span data-icon="moon" data-icon-size="16"></span><b>专注模式</b><small>关闭</small></div>
+    </div>
+  </main>
+</div>
+
+<script src="assets/js/icons.js?v=20261206b"></script>
+<script src="assets/js/account.js?v=20261206b"></script>
+<script src="assets/js/fs.js?v=20261206b"></script>
+<script src="assets/js/apps.js?v=20261206b"></script>
+<script src="assets/js/desktop.js?v=20261206b"></script>
+<script src="assets/js/pointer.js?v=20261206b"></script>
+</body>
+</html>
