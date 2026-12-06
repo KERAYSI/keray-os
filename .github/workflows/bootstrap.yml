@@ -20,13 +20,18 @@ jobs:
         env:
           SRC: https://aka.doubaocdn.com/s/xHs5zvIZaO
         run: |
-          curl -fsSL "$SRC" -o /tmp/site.zip
-          mkdir -p /tmp/site
+          set -euxo pipefail
+          code=$(curl -sSL -A "Mozilla/5.0" -o /tmp/site.zip -w "%{http_code}" "$SRC")
+          echo "http=$code size=$(stat -c%s /tmp/site.zip)"
+          rm -rf /tmp/site && mkdir -p /tmp/site
           unzip -oq /tmp/site.zip -d /tmp/site
+          find /tmp/site -maxdepth 2 | head -40
           rsync -a --exclude '.git' /tmp/site/ ./
+          ls -la assets/js assets/css
 
       - name: Commit source into repository
         run: |
+          set -euxo pipefail
           git config user.name "krs-bootstrap"
           git config user.email "krs-bootstrap@users.noreply.github.com"
           git add -A
