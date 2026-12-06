@@ -1,3 +1,4 @@
+# 部署到 GitHub Pages：不需要任何密钥，push 即上线
 name: Deploy to GitHub Pages
 
 on:
@@ -23,6 +24,8 @@ jobs:
 
       - name: Configure Pages
         uses: actions/configure-pages@v5
+        with:
+          enablement: true
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
