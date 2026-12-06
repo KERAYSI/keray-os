@@ -1,0 +1,65 @@
+/* KRS virtual pc — 法律与条款页面 */
+:root {
+  --bg: #0a0c11;
+  --bg-elev: rgba(255, 255, 255, .045);
+  --line: rgba(255, 255, 255, .1);
+  --text: #e9edf5;
+  --text-dim: #9aa4b6;
+  --accent: #0a84ff;
+}
+
+*{box-sizing:border-box}
+body {
+  margin: 0;
+  background:
+    radial-gradient(1200px 600px at 78% -12%, rgba(10, 132, 255, .22), transparent 62%),
+    radial-gradient(900px 520px at 12% 108%, rgba(122, 92, 255, .18), transparent 60%),
+    var(--bg);
+  color: var(--text);
+  font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, sans-serif;
+  line-height: 1.78;
+  -webkit-font-smoothing: antialiased;
+}
+
+.wrap { max-width: 780px; margin: 0 auto; padding: 4.2rem 1.4rem 5rem; }
+
+.top {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 1rem; margin-bottom: 2.6rem;
+}
+.brand { display: flex; align-items: center; gap: .6rem; text-decoration: none; color: var(--text); font-weight: 700; letter-spacing: .01em; }
+.brand-logo {
+  width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center;
+  background: linear-gradient(150deg, #0a84ff, #6f5bff); color: #fff; font-size: .78rem; font-weight: 800;
+}
+.back { color: var(--text-dim); text-decoration: none; font-size: .86rem; border: 1px solid var(--line); padding: .42rem .8rem; border-radius: 8px; }
+.back:hover { color: var(--text); border-color: rgba(255,255,255,.24); }
+
+h1 { font-size: clamp(1.6rem, 4vw, 2.1rem); margin: 0 0 .5rem; letter-spacing: -.01em; }
+.meta { color: var(--text-dim); font-size: .84rem; margin-bottom: 2.2rem; }
+
+h2 { font-size: 1.06rem; margin: 2.2rem 0 .7rem; color: #fff; }
+h3 { font-size: .96rem; margin: 1.5rem 0 .5rem; color: #dfe6f2; }
+p { color: #cfd6e3; font-size: .93rem; margin: .7rem 0; }
+ul, ol { color: #cfd6e3; font-size: .93rem; padding-left: 1.35rem; }
+li { margin: .4rem 0; }
+strong { color: #fff; }
+
+.note {
+  background: var(--bg-elev); border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  border-radius: 10px; padding: .9rem 1.1rem; margin: 1.4rem 0;
+  font-size: .9rem; color: #dfe6f2;
+}
+.note b { color: #fff; }
+
+.card { background: var(--bg-elev); border: 1px solid var(--line); border-radius: 14px; padding: 1.1rem 1.3rem; margin: 1.2rem 0; }
+
+footer { margin-top: 3.4rem; padding-top: 1.4rem; border-top: 1px solid var(--line); color: var(--text-dim); font-size: .82rem; display: flex; flex-wrap: wrap; gap: .8rem 1.4rem; }
+footer a { color: var(--text-dim); text-decoration: none; }
+footer a:hover { color: var(--text); }
+
+@media (max-width: 520px) {
+  .wrap { padding: 2.6rem 1.1rem 3.4rem; }
+  h1 { font-size: 1.5rem; }
+}
