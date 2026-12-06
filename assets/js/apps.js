@@ -1,5 +1,5 @@
 /* ============================================================
-   KRS virtual pc — 应用层
+   Keray OS — 应用层
    每个应用返回 { title, icon, w, h, mount(body, api, opts) }
    ============================================================ */
 
@@ -43,11 +43,11 @@
 
   const paths = {
     'this-pc': 'C:',
-    'desktop': 'C:/Users/KRS/Desktop',
-    'documents': 'C:/Users/KRS/Documents',
-    'downloads': 'C:/Users/KRS/Downloads',
-    'pictures': 'C:/Users/KRS/Pictures',
-    'recycle': 'C:/Users/KRS/Desktop'
+    'desktop': 'C:/Users/Keray/Desktop',
+    'documents': 'C:/Users/Keray/Documents',
+    'downloads': 'C:/Users/Keray/Downloads',
+    'pictures': 'C:/Users/Keray/Pictures',
+    'recycle': 'C:/Users/Keray/Desktop'
   };
 
   /* =========================================================
@@ -253,7 +253,7 @@
         body.appendChild(wrap);
 
         function suggest() {
-          const base = 'C:/Users/KRS/Documents/';
+          const base = 'C:/Users/Keray/Documents/';
           return base + FS.uniqueName(base, '无标题', '.txt');
         }
 
@@ -262,10 +262,10 @@
           if (!a) return;
           if (a === 'new') { cur = null; ta.value = ''; pathLabel.textContent = '未保存'; api.setTitle('无标题 - 记事本'); upd(); }
           if (a === 'open') {
-            const docs = FS.list('C:/Users/KRS/Documents').filter(x => x.type === 'file');
-            const desk = FS.list('C:/Users/KRS/Desktop').filter(x => x.type === 'file');
-            const all = docs.map(x => 'C:/Users/KRS/Documents/' + x.name)
-              .concat(desk.map(x => 'C:/Users/KRS/Desktop/' + x.name));
+            const docs = FS.list('C:/Users/Keray/Documents').filter(x => x.type === 'file');
+            const desk = FS.list('C:/Users/Keray/Desktop').filter(x => x.type === 'file');
+            const all = docs.map(x => 'C:/Users/Keray/Documents/' + x.name)
+              .concat(desk.map(x => 'C:/Users/Keray/Desktop/' + x.name));
             const choice = window.prompt('输入文件路径：\n' + all.join('\n'), all[0] || suggest());
             if (choice) load(choice.trim());
           }
@@ -274,7 +274,7 @@
             FS.write(cur, ta.value, 'txt');
             pathLabel.textContent = cur;
             api.setTitle(cur.split('/').pop() + ' - 记事本');
-            api.toast('已保存到 ' + cur.replace('C:/Users/KRS/', ''));
+            api.toast('已保存到 ' + cur.replace('C:/Users/Keray/', ''));
           }
           if (a === 'saveas') {
             const p = window.prompt('另存为', suggest());
@@ -309,7 +309,7 @@
         const wrap = el('div', 'term');
         const out = el('div', 'term-out');
         const line = el('div', 'term-in');
-        const prompt = el('span', 'term-prompt', 'PS C:\\Users\\KRS&gt;');
+        const prompt = el('span', 'term-prompt', 'PS C:\\Users\\Keray&gt;');
         const input = el('input', 'term-input');
         input.spellcheck = false;
         input.autocomplete = 'off';
@@ -317,7 +317,7 @@
         wrap.append(out, line);
         body.appendChild(wrap);
 
-        let cwd = 'C:/Users/KRS';
+        let cwd = 'C:/Users/Keray';
         const hist = [];
         let hi = -1;
 
@@ -336,7 +336,7 @@
           out.scrollTop = out.scrollHeight;
         };
 
-        write('KRS virtual pc · PowerShell 体验终端', 'ok');
+        write('Keray OS · PowerShell 体验终端', 'ok');
         write('输入 help 查看可用命令。', '');
         prompt.innerHTML = `PS ${psPath(cwd)}&gt;`;
 
@@ -412,25 +412,25 @@
           },
           date() { write(new Date().toLocaleString('zh-CN', { hour12: false })); },
           winver() {
-            write('KRS virtual pc', 'ok');
-            write('Windows 11 专业版 · 版本 24H2 · 内部版本 KRS.26100');
-            write('界面体验环境，非真实 Windows 系统。');
+            write('Keray OS', 'ok');
+            write('Keray OS 1.0 · Build 2026.12 · 内部版本 KERAY.2026.12');
+            write('自研浏览器操作系统，触屏优先，非真实虚拟机。');
           },
           neofetch() {
             const u = FS.usage();
-            write('        KRS        OS      : KRS virtual pc / Windows 11 Pro (web)');
+            write('        Keray OS    : Keray OS 1.0 / web');
             write('      ＿＿＿       Kernel  : browser-js');
             write('     /  ●  ● \\     Shell   : krs-powershell 1.0');
-            write('    |   ▽    |     CPU     : KRS Cloud vCPU @ 2.4GHz');
+            write('    |   ▽    |     CPU     : Keray Cloud vCPU @ 2.4GHz');
             write('     \\ ＿＿＿ /      Memory  : 8 GB');
             write('                  Storage : 128 GB cloud');
             write(`                  Files   : ${u.files} files / ${u.folders} folders`);
             write(`                  Used    : ${fmtSize(u.bytes)}`);
           },
-          whoami() { write('krs\\KRS'); },
-          hostname() { write('KRS-VPC'); },
+          whoami() { write('keray\\Keray'); },
+          hostname() { write('KERAY-PC'); },
           ipconfig() {
-            write('以太网适配器 KRS-Net：', 'ok');
+            write('以太网适配器 Keray-Net：', 'ok');
             write('   IPv4 : 10.24.8.16（模拟）');
             write('   网关 : 10.24.8.1');
             write('   DNS  : 1.1.1.1 / 8.8.8.8');
@@ -547,14 +547,14 @@
               <div class="set-card">
                 <h4>设备规格</h4>
                 <div class="spec-list">
-                  <div class="spec"><b>设备名称</b><span>KRS-VPC</span></div>
-                  <div class="spec"><b>系统版本</b><span>Windows 11 专业版 24H2</span></div>
-                  <div class="spec"><b>内部版本</b><span>KRS.26100</span></div>
-                  <div class="spec"><b>处理器</b><span>KRS Cloud vCPU × 4 @ 2.4GHz</span></div>
+                  <div class="spec"><b>设备名称</b><span>KERAY-PC</span></div>
+                  <div class="spec"><b>系统版本</b><span>Keray OS 1.0 · Build 2026.12</span></div>
+                  <div class="spec"><b>内部版本</b><span>KERAY.2026.12</span></div>
+                  <div class="spec"><b>处理器</b><span>Keray Cloud vCPU × 4 @ 2.4GHz</span></div>
                   <div class="spec"><b>内存</b><span>8.00 GB</span></div>
                   <div class="spec"><b>存储</b><span>128 GB 云端 · 已用 ${fmtSize(u.bytes)}</span></div>
                   <div class="spec"><b>文件</b><span>${u.files} 个文件 / ${u.folders} 个文件夹</span></div>
-                  <div class="spec"><b>图形</b><span>KRS WebGL Compositor</span></div>
+                  <div class="spec"><b>图形</b><span>Keray WebGL Compositor</span></div>
                 </div>
               </div>
               <div class="set-card">
@@ -570,13 +570,13 @@
                 ${[['pc', '资源管理器', '文件浏览与管理'], ['note', '记事本', '纯文本编辑'],
                    ['term', '终端', 'PowerShell 模拟'], ['web', '浏览器', '书签与网关'],
                    ['set', '设置', '外观与系统'], ['info', '关于', '版本信息'],
-                   ['link', '远程连接', '接入真实 Windows 11']]
+                   ['link', '远程连接', '接入远程主机']]
                   .map(([ic, n, d]) => `<div class="spec"><b>${SVG(ic,15)} ${n}</b><span>${d}</span></div>`).join('')}
               </div></div>`;
           } else if (sec === 'remote') {
             content.innerHTML = `
               <h2 class="set-h">远程网关</h2>
-              <p class="set-sub">把真实 Windows 11 主机的网页网关接进来。</p>
+              <p class="set-sub">把任意远程主机的网页网关接进来。</p>
               <div class="set-card">
                 <h4>网关地址</h4>
                 <p>例如 Guacamole 的 <code>https://guac.example.com/#/client/...</code>，或任意可嵌入的远程桌面页面。</p>
@@ -586,7 +586,7 @@
                 </div>
               </div>
               <div class="gw-note">
-                Cloudflare Pages 只托管前端，无法执行 Windows 程序。真实算力需要一台常开的 Windows 11 主机 +
+                Cloudflare Pages 只托管前端，无法执行桌面程序。真实算力需要一台常开的远程主机 +
                 Cloudflare Tunnel + Guacamole 网关，详见「远程连接」应用内的步骤。
               </div>`;
           } else if (sec === 'account') {
@@ -655,18 +655,18 @@
             content.innerHTML = `
               <h2 class="set-h">关于</h2>
 
-              <p class="set-sub">KRS virtual pc</p>
+              <p class="set-sub">Keray OS</p>
               <div class="set-card">
                 <div class="spec-list">
-                  <div class="spec"><b>产品</b><span>KRS virtual pc</span></div>
+                  <div class="spec"><b>产品</b><span>Keray OS</span></div>
                   <div class="spec"><b>版本</b><span>1.0.0 (build 2026.12)</span></div>
-                  <div class="spec"><b>界面</b><span>Windows 11 专业版 · Fluent</span></div>
+                  <div class="spec"><b>界面</b><span>Keray Fluent · 自研界面</span></div>
                   <div class="spec"><b>运行时</b><span>原生 HTML / CSS / JS</span></div>
                   <div class="spec"><b>托管</b><span>Cloudflare Pages（免费额度）</span></div>
                 </div>
               </div>
               <p style="font-size:.74rem;opacity:.6;line-height:1.7">
-                非微软官方产品。Windows 及相关名称为 Microsoft Corporation 的商标，本站仅用于界面体验与技术演示。
+                Keray OS 为自研界面系统，与 Microsoft、Apple 等公司无隶属或授权关系。
               </p>`;
           }
         }
@@ -761,14 +761,14 @@
      ========================================================= */
   function browser(opts) {
     const sites = [
-      ['KRS 官网', 'https://krs.local', '本机介绍与部署说明'],
+      ['Keray 官网', 'https://keray.local', '本机介绍与部署说明'],
       ['Cloudflare', 'https://dash.cloudflare.com', '域名、Pages、Tunnel 控制台'],
       ['GitHub', 'https://github.com', '开源项目与代码托管'],
       ['Bing', 'https://www.bing.com', '搜索与资料检索'],
       ['Guacamole', 'https://guacamole.apache.org', '开源远程桌面网关']
     ];
     return {
-      title: 'KRS 浏览器', icon: 'web', w: 980, h: 640,
+      title: 'Keray 浏览器', icon: 'web', w: 980, h: 640,
       mount(body, api) {
         const wrap = el('div', 'browser');
         const bar = el('div', 'toolbar');
@@ -782,7 +782,7 @@
         const page = el('div', 'bw-page');
         page.innerHTML = `
           <div class="bw-hero">
-            <h2>KRS 浏览器</h2>
+            <h2>Keray 浏览器</h2>
             <p>这是一个轻量书签页。受浏览器同源与 X-Frame-Options 限制，外部站点会在新标签页打开；
                内嵌远程桌面请使用「远程网关」。</p>
           </div>
@@ -792,7 +792,7 @@
             `).join('')}
           </div>
           <div class="gw-note" style="margin-top:1.4rem">
-            提示：需要连接真实 Windows 11 时，点击上方「远程网关」填入 Guacamole 地址，
+            提示：需要连接远程主机时，点击上方「远程网关」填入 Guacamole 地址，
             站点会以嵌入窗口打开该网关页面。
           </div>`;
         wrap.append(bar, bm, page);
@@ -814,13 +814,13 @@
      ========================================================= */
   function gateway(opts) {
     return {
-      title: '远程连接 · 真实 Windows 11', icon: 'link', w: 960, h: 640,
+      title: '远程连接 · 主机网关', icon: 'link', w: 960, h: 640,
       mount(body, api) {
         const wrap = el('div', 'app');
         const gw = el('div', 'gw');
         const saved = (window.KRS_PREFS.gateway || (opts && opts.url) || '').trim();
         gw.innerHTML = `
-          <h2>连接到真实 Windows 11 主机</h2>
+          <h2>连接到远程主机</h2>
           <p>本页是界面层。要获得真实算力，需要一台常开主机 + 网页化远程桌面网关。填入网关地址后，
              会在下方嵌入该页面（能否嵌入取决于对方是否允许 iframe）。</p>
           <div class="gw-form">
@@ -833,7 +833,7 @@
           </div>
           <div class="gw-note">
             <b>自建步骤（全程免费额度）：</b><br>
-            1. 在 Windows 11 专业版上启用「远程桌面」，仅允许局域网/隧道访问；<br>
+            1. 在目标主机上启用远程桌面，仅允许局域网/隧道访问；<br>
             2. 安装 Apache Guacamole（Docker 一条命令）作为网页 RDP 网关；<br>
             3. 用 <code>cloudflared tunnel</code> 把 Guacamole 暴露到你的域名，无需开放公网端口；<br>
             4. 在 Cloudflare Access 上为网关加邮箱/OTP 登录策略；<br>
@@ -879,14 +879,14 @@ cloudflared tunnel run --url http://127.0.0.1:8080 krs-rdp</div>`;
      ========================================================= */
   function about() {
     return {
-      title: '关于 KRS virtual pc', icon: 'info', w: 620, h: 560,
+      title: '关于 Keray OS', icon: 'info', w: 620, h: 560,
       mount(body) {
         const wrap = el('div', 'about-app');
         const u = FS.usage();
         wrap.innerHTML = `
           <div class="about-logo">
             <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-            <div><b>KRS virtual pc</b><small>Windows 11 专业版 · 界面体验环境</small></div>
+            <div><b>Keray OS</b><small>Keray OS 1.0 · 自研界面系统</small></div>
           </div>
           <div class="about-badges">
             <span class="badge">v1.0.0</span><span class="badge">build 2026.12</span>
@@ -896,15 +896,14 @@ cloudflared tunnel run --url http://127.0.0.1:8080 krs-rdp</div>`;
           <p>一套运行在浏览器里的桌面环境：Fluent 窗口系统、虚拟文件系统、记事本、终端与设置。
              所有数据保存在本机 localStorage，不上传服务器。</p>
           <h3>它不是什么</h3>
-          <p>它不是真正的 Windows 11 虚拟机。浏览器与 Cloudflare 边缘网络无法执行 Windows 二进制，
-             真实算力需要通过远程桌面网关接入你自己的主机。</p>
+          <p>它是自研界面系统：浏览器里的一台虚拟电脑，不执行宿主系统的原生程序；
+             需要真实算力时，通过远程桌面网关接入你自己的主机。</p>
           <h3>本机状态</h3>
           <p>虚拟磁盘：128 GB · 已用 ${fmtSize(u.bytes)}<br>
              文件 ${u.files} 个 / 文件夹 ${u.folders} 个<br>
-             用户：krs\\KRS · 主机名 KRS-VPC</p>
+             用户：keray\\Keray · 主机名 KERAY-PC</p>
           <h3>声明</h3>
-          <p>非微软官方产品。Windows 及相关名称为 Microsoft Corporation 的商标，
-             本站仅用于界面体验与技术演示，不含任何微软授权组件。</p>`;
+          <p>Keray OS 为自研界面系统，与 Microsoft、Apple 等公司无隶属、无授权、无关联。</p>`;
         body.appendChild(wrap);
       }
     };

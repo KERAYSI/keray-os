@@ -1,5 +1,5 @@
 /* ============================================================
-   KRS virtual pc — 桌面内核
+   Keray OS — 桌面内核
    启动 / 壁纸 / 主题 / 窗口管理 / 任务栏 / 开始菜单
    ============================================================ */
 
@@ -207,7 +207,7 @@
     }
     const t = document.createElement('div');
     t.className = 'toast';
-    t.innerHTML = `<b>KRS virtual pc</b>${msg}`;
+    t.innerHTML = `<b>Keray OS</b>${msg}`;
     host.appendChild(t);
     setTimeout(() => {
       t.style.transition = 'opacity .3s, transform .3s';
@@ -620,7 +620,7 @@
 
   function paintUser() {
     const u = me();
-    const name = u ? u.name : 'KRS';
+    const name = u ? u.name : 'Keray';
     const initial = (n) => (n || 'K').trim().slice(0, 1).toUpperCase();
     const av = document.getElementById('lockAvatar');
     if (av) av.textContent = initial(name);
@@ -643,7 +643,7 @@
     setTimeout(() => {
       if (!instant) {
         const u = me();
-        toast(`欢迎回来，${u ? u.name : 'KRS'}。按开始按钮或双击桌面图标开始工作。`);
+        toast(`欢迎回来，${u ? u.name : 'Keray'}。按开始按钮或双击桌面图标开始工作。`);
       }
       syncTaskbar();
     }, 500);
@@ -808,7 +808,7 @@
 
   /* 首次提示 */
   if (!u0) {
-    console.log('%cKRS virtual pc','color:#0a84ff;font-size:18px;font-weight:bold');
+    console.log('%cKeray OS','color:#0a84ff;font-size:18px;font-weight:bold');
     console.log('本机账户系统：账号与数据保存在 localStorage，不上传服务器。');
   }
 })();

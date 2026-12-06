@@ -1,10 +1,10 @@
 /* ============================================================
-   KRS virtual pc — 虚拟文件系统
+   Keray OS — 虚拟文件系统
    数据存 localStorage，结构为普通对象树
    ============================================================ */
 
 (function () {
-  const KEY = 'krs.fs.v1::' + (window.KRS_SCOPE || 'guest');
+  const KEY = 'krs.fs.v3::' + (window.KRS_SCOPE || 'guest');
   const C = 'C:';
 
   const now = () => Date.now();
@@ -19,23 +19,23 @@
   function seed() {
     return folder(C, [
       folder('Users', [
-        folder('KRS', [
+        folder('Keray', [
           folder('Desktop', [
-            file('欢迎使用 KRS.txt',
-              '欢迎来到 KRS virtual pc。\n\n' +
+            file('欢迎使用 Keray OS.txt',
+              '欢迎来到 Keray OS。\n\n' +
               '这是一台运行在浏览器里的演示桌面，你的文件会保存在本地浏览器中。\n' +
               '可以试试：\n' +
               '  · 双击「此电脑」浏览文件\n' +
               '  · 打开「记事本」新建并保存文件\n' +
               '  · 在「终端」输入 help 查看命令\n' +
               '  · 在「设置」里更换壁纸和主题\n\n' +
-              '—— KRS 团队', 'txt'),
-            file('待办.md', '# 今日待办\n\n- [x] 启动 KRS virtual pc\n- [ ] 整理文档\n- [ ] 配置远程网关\n', 'md')
+              '—— Keray 团队', 'txt'),
+            file('待办.md', '# 今日待办\n\n- [x] 启动 Keray OS\n- [ ] 整理文档\n- [ ] 配置远程网关\n', 'md')
           ]),
           folder('Documents', [
-            file('KRS 使用说明.md',
-              '# KRS 使用说明\n\n## 文件位置\n桌面、文档、下载、图片四个位置均为虚拟目录。\n\n## 数据保存\n所有改动写入浏览器 localStorage，清空站点数据会一并清除。\n\n## 远程接入\n在「浏览器 → 远程网关」填入你自己的 Guacamole 地址，即可连接真实 Windows 11 主机。', 'md'),
-            file('系统版本.txt', 'KRS virtual pc\nWindows 11 专业版（界面体验环境）\n版本 24H2 · 内部版本 KRS.26100\n', 'txt')
+            file('Keray OS 使用说明.md',
+              '# Keray OS 使用说明\n\n## 文件位置\n桌面、文档、下载、图片四个位置均为虚拟目录。\n\n## 数据保存\n所有改动写入浏览器 localStorage，清空站点数据会一并清除。\n\n## 远程接入\n在「浏览器 → 远程网关」填入你自己的 Guacamole 地址，即可连接你自己的远程主机（任意系统）。', 'md'),
+            file('系统版本.txt', 'Keray OS\nKeray OS 1.0（自研触屏系统）\nBuild 2026.12 · 内部版本 KERAY.2026.12\n', 'txt')
           ]),
           folder('Downloads', [
             file('示例下载.txt', '这里演示下载目录。真实下载能力取决于宿主浏览器策略。', 'txt')
@@ -46,10 +46,10 @@
         ])
       ]),
       folder('Program Files', [
-        folder('KRS', [ file('readme.txt', 'KRS virtual pc 应用目录（演示）', 'txt') ])
+        folder('Keray', [ file('readme.txt', 'Keray OS 应用目录（演示）', 'txt') ])
       ]),
-      folder('Windows', [
-        folder('System32', [ file('winver.txt', 'KRS virtual pc · Windows 11 专业版 24H2', 'txt') ])
+      folder('系统', [
+        folder('Core', [ file('version.txt', 'Keray OS 1.0 · Build 2026.12', 'txt') ])
       ])
     ]);
   }

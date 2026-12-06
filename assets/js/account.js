@@ -1,5 +1,5 @@
 /* ============================================================
-   KRS virtual pc — 本机账户系统
+   Keray OS — 本机账户系统
    纯前端：账号表与每个账号的数据都保存在本机浏览器
    localStorage，不做任何网络传输。
    ------------------------------------------------------------
@@ -246,7 +246,7 @@
   function exportScope(uid) {
     const scope = scopeOf(uid);
     return JSON.stringify({
-      app: 'KRS virtual pc',
+      app: 'Keray OS',
       scope,
       exportedAt: new Date().toISOString(),
       fs: read('krs.fs.v1::' + scope, null),
