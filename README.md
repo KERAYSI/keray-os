@@ -1,137 +1,113 @@
-# KRS virtual pc
+# Keray OS
 
-一个 Win11 风格「虚拟云电脑」Web 站点：**纯静态、零依赖、零构建**，可以 0 元跑在 GitHub Pages 或 Cloudflare Pages 上。
+一个跑在浏览器里的自研触屏桌面系统：**纯静态、零依赖、零构建、零托管费用**，可直接部署到 GitHub Pages 或 Cloudflare Pages。
 
 - 落地页：`index.html`
-- 桌面环境：`desktop.html`（锁屏 → 桌面 → 开始菜单 / 任务栏 / 8 个内置应用）
-- 系统标注：Windows 11 专业版 24H2 · 内部版本 KRS.26100 · 设备名 `KRS-VPC`
-- 条款：`legal/terms.html`（用户协议）、`legal/privacy.html`（隐私说明）
+- 桌面环境：`desktop.html`（锁屏 / 登录 / 桌面 / 开始菜单 / 任务栏 / 窗口 / 内置应用）
+- 系统标注：`Keray OS 1.0 · Build 2026.12`，内部版本 `KERAY.2026.12`，设备名 `KERAY-PC`
+- 用户协议：`legal/terms.html`；隐私说明：`legal/privacy.html`
 
-> 本产品是界面演示，不是真实的 Windows 或虚拟机，也不提供真实算力与云端存储。Windows 为 Microsoft 的商标，本站与其无附属关系。
+> Keray OS 是自研界面系统，不模拟也不冒充任何商业操作系统，与 Microsoft、Apple 等公司无隶属、无授权、无关联。本站不提供真实算力与云端存储，所有文件只存在你本机浏览器的存储里。
 
-## 本轮实现的能力
+## 它现在能做什么
 
-| 需求 | 实现方式 |
+| 能力 | 说明 |
 | --- | --- |
-| 用户系统（注册 / 登录） | `assets/js/account.js`：本机账号表 + 会话；PBKDF2-SHA256（1200 次迭代 + 随机盐），非安全上下文降级为本地弱散列并打 `w` 标记 |
-| 数据分离 | 每个账号独立的 `krs.fs.v1::<uid>` 与 `krs.prefs.v1::<uid>`；游客用 `::guest`，切账号即切数据域 |
-| 操作暂时保存 | 虚拟磁盘与外观设置写 `localStorage`，刷新/关页面不丢；支持导出/导入 JSON 备份 |
-| 免责与用户协议 | 注册强制勾选（记录版本与时间戳）；独立条款页；落地页页脚常年入口 |
-| 移动端横屏 | `@media (orientation: landscape) and (max-height: 560px)`：图标、任务栏、窗口、开始菜单、锁屏整体压缩 |
-| 模拟鼠标 / 键盘 | `assets/js/pointer.js`：虚拟光标 + 触控板手势（拖动移动、轻点左键、长按或双指点按右键、双指上下滚动），以及可发按键与组合键的虚拟键盘 |
+| 自研桌面 | 自己的窗口模型（拖动 / 最大化 / 缩放 / 任务栏 / 开始菜单 / 右键菜单），不依赖任何第三方 UI 库 |
+| 纯触屏操作 | 移除虚拟鼠标层，手指直接点、拖、长按；补一块自带键盘（`assets/js/touch.js`），横屏时不遮挡编辑区 |
+| Keray Office | 文档 / 表格 / 演示三合一：文档为 A4 排版编辑，表格支持 `=A1+B1`、`=SUM(A1:A5)` 等公式，演示为 16:9 画布直接编辑文字 |
+| 真格式导出 | 自写 ZIP + 最小 OOXML，导出 `.docx` / `.xlsx` / `.pptx`（表格公式带上 `f` 与计算结果 `v`） |
+| 图片工坊 | 滤镜、旋转翻转、1:1 / 4:3 / 16:9 裁剪、水印、缩放，导出 PNG / JPEG |
+| 视频工坊 | 打开本地视频、截当前帧 PNG、按区间用 `MediaRecorder` 导出 WebM 片段 |
+| 导出中心 | 遍历虚拟磁盘逐文件下载，或整体打包 ZIP |
+| 计算器 | 表达式解析（含括号、乘方、sqrt、%、π），20 条历史 |
+| 闹钟 | 多组时间与标签，到点响铃 + 通知 |
+| 日历 | 月视图、公历节日与 2026–2032 农历节日、当天任务增删与提醒 |
+| 便签 | 彩色便签墙，输入自动保存 |
+| 浏览器 | 多标签浏览器壳；需要真实算力时用「远程网关」接一台你自己的主机 |
+| 用户系统 | 注册 / 登录 / 游客三种入口，PBKDF2-SHA256 本地散列口令 |
+| 数据分离 | 每个账号独立的 `krs.fs.v3::<uid>` 与 `krs.prefs.v1::<uid>`，游客用 `::guest`，切账号即切数据域 |
+| 数据留存 | 文件与设置写 `localStorage`，刷新、关闭页面不丢；设置里可导出 JSON 备份 |
 
-### 触控板手势
+## 本地运行
 
-| 手势 | 行为 |
-| --- | --- |
-| 单指拖动 | 移动光标（光标悬在手指上方 36px，避免遮挡） |
-| 单指轻点 | 左键单击（自动聚焦输入框） |
-| 快速轻点两次 | 双击 |
-| 长按 0.56s 不动 | 右键菜单 |
-| 双指轻点 | 右键菜单 |
-| 双指上下滑动 | 滚轮（自动找光标下最近的可滚动容器） |
+```bash
+cd krs-virtual-pc
+python3 -m http.server 8000 --bind 127.0.0.1
+# 打开 http://127.0.0.1:8000/
+```
 
-锁屏阶段不启用光标，保持原生触控（输入框、滚动都按系统习惯走）；进入桌面才切换成鼠标模拟，左下角两个按钮可随时开关指针与虚拟键盘。虚拟键盘带 `Ctrl / Shift / Alt` 粘滞修饰键，以及全选、复制、粘贴、撤销、关闭窗口、开始菜单等快捷操作。
+不需要 `npm install`，没有构建步骤，改文件后刷新即可。
+
+## 部署（均为 0 元）
+
+**GitHub Pages（当前线上方式）**
+
+1. 推送到公开仓库的 `main` 分支；
+2. 仓库 Settings → Pages → Source 选 **GitHub Actions**（若报 `Resource not accessible by integration`，说明 `GITHUB_TOKEN` 无权建站，需要仓库所有者手动点一次）；
+3. 之后每次 push 由 `.github/workflows/pages.yml` 自动发布。
+
+**Cloudflare Pages（可选）**
+
+- 在 Cloudflare 控制台连接同一仓库，构建命令留空、输出目录填 `/`；
+- 或在仓库 Secrets 配置 `CLOUDFLARE_API_TOKEN`、`CLOUDFLARE_ACCOUNT_ID`，由 `.github/workflows/cloudflare.yml` 自动部署（未配置时该任务自动跳过，不报错）。
 
 ## 目录结构
 
 ```
 krs-virtual-pc/
 ├─ index.html                 落地页
-├─ desktop.html               桌面环境
-├─ legal/terms.html           用户协议
-├─ legal/privacy.html         隐私说明
+├─ desktop.html               桌面系统入口
+├─ _headers                   静态托管响应头
+├─ legal/
+│  ├─ terms.html              用户协议
+│  └─ privacy.html            隐私说明
 ├─ assets/
-│  ├─ css/base.css            设计令牌、重置、按钮
-│  ├─ css/landing.css         落地页样式
-│  ├─ css/desktop.css         桌面样式入口（@import 两个分片）
-│  ├─ css/desktop-a.css       桌面样式上篇：变量、外壳、任务栏、开始菜单
-│  ├─ css/desktop-b.css       桌面样式下篇：窗口、应用、触控、横屏适配
-│  ├─ css/legal.css           条款页样式
-│  ├─ js/icons.js             内联 SVG 图标集（无 emoji、无外部字体）
-│  ├─ js/account.js           本机账号系统（注册 / 登录 / 改名 / 改密 / 备份 / 删号）
-│  ├─ js/fs.js                虚拟文件系统（按账号隔离）
-│  ├─ js/apps.js              8 个应用：资源管理器 / 记事本 / 终端 / 设置 / 浏览器 / 远程网关 / 关于 / 回收站
-│  ├─ js/desktop.js           桌面内核：窗口管理、开始菜单、任务栏、任务视图、右键菜单、锁屏
-│  ├─ js/pointer.js           虚拟鼠标与虚拟键盘
-│  ├─ js/landing.js           落地页交互
-│  └─ img/favicon.svg         品牌图标
-├─ .github/workflows/         GitHub 自动部署（Pages + 可选 Cloudflare）
-├─ _headers                   Cloudflare Pages 安全响应头
-└─ wrangler.toml              Cloudflare Pages 项目配置
+│  ├─ css/
+│  │  ├─ base.css             基础样式与设计变量
+│  │  ├─ desktop-a.css        窗口 / 任务栏 / 开始菜单
+│  │  ├─ desktop-b.css        锁屏 / 登录 / 设置
+│  │  ├─ desktop.css          汇总入口
+│  │  ├─ landing.css          落地页
+│  │  └─ legal.css            协议页
+│  └─ js/
+│     ├─ account.js           账号、会话、口令散列
+│     ├─ fs.js                虚拟文件系统（localStorage，v3 种子）
+│     ├─ icons.js             图标库（SVG path）
+│     ├─ apps.js              此电脑 / 记事本 / 终端 / 浏览器 / 设置 等
+│     ├─ ooxml.js             ZIP + DOCX/XLSX/PPTX 生成内核
+│     ├─ office.js            Keray Office 三合一工作台
+│     ├─ apps2.js             计算器 / 闹钟 / 日历 / 便签
+│     ├─ media.js             图片工坊 / 视频工坊 / 导出中心
+│     ├─ desktop.js           桌面、窗口管理、任务栏、开始菜单
+│     ├─ touch.js             触屏层与自带键盘
+│     ├─ pointer.js           旧版虚拟鼠标（当前不加载，保留备用）
+│     └─ landing.js           落地页交互
+└─ .github/workflows/
+   ├─ pages.yml               GitHub Pages 自动部署
+   └─ cloudflare.yml          Cloudflare Pages 可选部署
 ```
 
-## 本地预览
+## 关键技术实现
 
-```bash
-cd krs-virtual-pc
-python3 -m http.server 8000
-# 打开 http://127.0.0.1:8000/index.html
-```
+- **ZIP**：`assets/js/ooxml.js` 自写 store 模式打包（CRC32 查表、UTF-8 标志位、本地头 + 中央目录 + EOCD），不引入 JSZip。
+- **DOCX**：`[Content_Types]` + `_rels` + `document.xml` + `styles.xml`；标题映射 Heading1–3，列表转 `•` / 数字段落，表格转 `|` 分隔段落以规避 `tbl` 结构风险。
+- **XLSX**：`inlineStr` + 数字自动识别；公式单元格输出 `<f>B2*C2</f><v>30</v>`，Excel 打开即为计算结果并可自行重算。
+- **PPTX**：完整最小包（theme / slideMaster / slideLayout / presentation），每页文本框按 EMU 定位（1 英寸 = 914400 EMU）。
+- **表格公式**：先替换单元格引用，再对表达式做字符集白名单后求值，避免直接 `eval` 任意脚本。
+- **自带键盘**：用内部 `caret` 记录插入位置，避免点键盘导致输入框失焦后 `selectionStart` 归零、字符顺序错乱；`execCommand` 不可用时降级为 `Range` 插入。
+- **多媒体**：图片处理走 `canvas`，视频截帧走 `video + canvas`，片段录制走 `canvas.captureStream()` + `MediaRecorder`。
 
-不要直接双击 `index.html`（`file://` 下 localStorage 与相对路径行为不稳定）。
+## 已知限制
 
-想在桌面浏览器里试触控板手势：访问 `desktop.html?pad=1`，会用鼠标模拟触屏（左键拖拽 = 移动光标）。
+- 账号与文件是本机 `localStorage`，**不跨设备同步**；清除站点数据等于格式化这台虚拟电脑。
+- DOCX 导出不嵌入图片（编辑区内的图片在导出时以占位文本呈现）。
+- WebM 片段由 `MediaRecorder` 生成，部分播放器会显示“时长未知”，不影响播放。
+- 导出的 Office 文件为标准 OOXML，已用 LibreOffice 验证可打开；极少数第三方软件的严格校验仍可能有差异。
+- 仓库为公开仓库，拿到链接的人都能访问站点；不要把真实隐私内容存进演示账号。
 
-## 部署：GitHub 自动部署（默认，0 元）
+## 协议与边界
 
-1. 把本目录推到 GitHub 仓库（任意 public 仓库即可）。
-2. 仓库 → Settings → Pages → Build and deployment → Source 选 **GitHub Actions**（本仓库的 workflow 会尝试自动启用）。
-3. 之后每次 push 到 `main`，`.github/workflows/pages.yml` 会自动发布到 `https://<用户名>.github.io/<仓库名>/`。
-
-不需要任何 Token、不需要付费、不需要绑定银行卡。公开仓库的 Actions 与 Pages 都在免费额度内。
-
-## 部署：Cloudflare Pages（可选，需要 API Token）
-
-仓库推到 GitHub 后，若想用 `xxx.pages.dev` 域名或自定义域名：
-
-1. Cloudflare 控制台建一个 **Pages:Edit** 权限的 API Token，并记下 Account ID。
-2. 仓库 → Settings → Secrets and variables → Actions，新建：
-   - `CLOUDFLARE_API_TOKEN`
-   - `CLOUDFLARE_ACCOUNT_ID`
-3. `.github/workflows/cloudflare.yml` 会在检测到这两个 Secret 后自动执行
-   `wrangler pages deploy . --project-name=krs-virtual-pc`；没有配置则整个 job 跳过，不影响 Pages 部署。
-
-也可以本地一条命令直发：
-
-```bash
-export CLOUDFLARE_API_TOKEN=你的token
-npx wrangler@latest pages deploy . --project-name krs-virtual-pc
-```
-
-免费额度：无限带宽、每月 500 次构建、单项目 2 万个文件（单文件 25 MB）。本项目是纯静态小站，正常使用不会产生费用。
-
-## 数据与隐私
-
-- 账号、虚拟磁盘、外观设置全部在**本机浏览器**：`krs.accounts.v1`、`krs.session.v1`、`krs.fs.v1::<uid>`、`krs.prefs.v1::<uid>`。
-- 口令哈希用 PBKDF2-SHA256（1200 次迭代 + 16 位随机盐），不保存明文；遗忘密码只能删号重建。
-- 没有后端、没有埋点、没有第三方请求；换设备或清站点数据后数据不保留。
-- 重要内容请用「设置 → 账户 → 导出备份」定期导出。
-
-## 真实 Windows 主机接入（可选）
-
-本站只是界面层。要让「云电脑」真能操作一台 Windows，需要你自己有一台机器，再挂到「远程网关」应用里。
-
-方案 A：家用/办公机 + Cloudflare Tunnel（长期 0 元）
-
-```bash
-cloudflared tunnel login
-cloudflared tunnel create krs-win
-cloudflared tunnel route dns krs-win rdp.你的域名.com
-cloudflared tunnel run --url tcp://localhost:3389 krs-win
-```
-
-再用 Apache Guacamole 把 RDP 接进来，得到 `https://guac.example.com/#/client/...` 形式的地址，粘进「远程网关」即可内嵌。
-
-> 浏览器受同源与 `X-Frame-Options` 限制，不能直接嵌任意网页，所以远程方案必须是 Guacamole 这类允许 iframe 的网关。
-
-## 自定义
-
-- 品牌文案：`index.html` / `desktop.html` 内的 `KRS` 字样与 `<title>`。
-- 壁纸：`assets/js/desktop.js` 的 `WALLS`（内联 SVG，改颜色即可）。
-- 强调色：`assets/js/desktop.js` 的 `defaults.accent` 与设置页色板。
-- 新增应用：在 `assets/js/apps.js` 加工厂函数并注册进 `KRS_APPS`，图标加到 `assets/js/icons.js`。
-
-## 许可
-
-站点代码可自由修改自用。品牌名、壁纸与文案归本站作者。Windows / Microsoft 为微软公司商标，本项目与其无关联。
+- 注册即须勾选《用户协议》，记录版本号与时间戳。
+- 所有文件、账号、设置只写本机 `localStorage`，本站没有后端数据库，也不会上传你的内容。
+- 图片、视频与 Office 文件的生成全部在浏览器内完成。

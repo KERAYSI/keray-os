@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
-<title>KRS virtual pc — 桌面</title>
+<title>Keray OS — 桌面</title>
 <meta name="theme-color" content="#0b0d12">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/css/base.css?v=20261206b">
-<link rel="stylesheet" href="assets/css/desktop.css?v=20261206b">
+<link rel="stylesheet" href="assets/css/base.css?v=20261206g">
+<link rel="stylesheet" href="assets/css/desktop.css?v=20261206g">
 </head>
 <body class="desktop-body">
 
@@ -20,8 +20,8 @@
     <div class="lock-brand">
       <span class="avatar tiny-lock" id="lockAvatar">K</span>
       <div class="lock-brand-txt">
-        <h1>KRS virtual pc</h1>
-        <p class="lock-sub">Windows 11 专业版 · 界面体验环境</p>
+        <h1>Keray OS</h1>
+        <p class="lock-sub">Keray OS 1.0 · 自研触屏桌面</p>
       </div>
     </div>
 
@@ -92,23 +92,32 @@
       <button class="dicon" data-app="explorer" data-arg="this-pc">
         <span class="dicon-img ico-pc" data-icon="pc" data-icon-size="26"></span><span class="dicon-label">此电脑</span>
       </button>
-      <button class="dicon" data-app="recycle">
-        <span class="dicon-img ico-bin" data-icon="bin" data-icon-size="26"></span><span class="dicon-label">回收站</span>
-      </button>
-      <button class="dicon" data-app="notepad">
-        <span class="dicon-img ico-note" data-icon="note" data-icon-size="26"></span><span class="dicon-label">记事本</span>
-      </button>
-      <button class="dicon" data-app="terminal">
-        <span class="dicon-img ico-term" data-icon="term" data-icon-size="26"></span><span class="dicon-label">终端</span>
+      <button class="dicon" data-app="office" data-arg="doc">
+        <span class="dicon-img ico-doc" data-icon="doc" data-icon-size="26"></span><span class="dicon-label">Keray Office</span>
       </button>
       <button class="dicon" data-app="browser">
         <span class="dicon-img ico-web" data-icon="web" data-icon-size="26"></span><span class="dicon-label">浏览器</span>
       </button>
+      <button class="dicon" data-app="calc">
+        <span class="dicon-img" data-icon="calc" data-icon-size="26"></span><span class="dicon-label">计算器</span>
+      </button>
+      <button class="dicon" data-app="calendar">
+        <span class="dicon-img" data-icon="cal" data-icon-size="26"></span><span class="dicon-label">日历</span>
+      </button>
+      <button class="dicon" data-app="sticky">
+        <span class="dicon-img" data-icon="sticky" data-icon-size="26"></span><span class="dicon-label">便签</span>
+      </button>
+      <button class="dicon" data-app="photo">
+        <span class="dicon-img" data-icon="image" data-icon-size="26"></span><span class="dicon-label">图片</span>
+      </button>
+      <button class="dicon" data-app="video">
+        <span class="dicon-img" data-icon="film" data-icon-size="26"></span><span class="dicon-label">视频</span>
+      </button>
+      <button class="dicon" data-app="recycle">
+        <span class="dicon-img ico-bin" data-icon="bin" data-icon-size="26"></span><span class="dicon-label">回收站</span>
+      </button>
       <button class="dicon" data-app="settings">
         <span class="dicon-img ico-set" data-icon="set" data-icon-size="26"></span><span class="dicon-label">设置</span>
-      </button>
-      <button class="dicon" data-app="about">
-        <span class="dicon-img ico-info" data-icon="info" data-icon-size="26"></span><span class="dicon-label">关于</span>
       </button>
     </div>
 
@@ -132,28 +141,36 @@
       <div class="start-block">
         <div class="start-head"><b>已固定</b><button class="link-more" data-app="settings" data-arg="apps">所有应用 ›</button></div>
         <div class="pinned" id="pinnedGrid">
+          <button class="pin" data-app="office" data-arg="doc"><span class="pin-img ico-doc" data-icon="doc" data-icon-size="19"></span><em>Office 文档</em></button>
+          <button class="pin" data-app="office" data-arg="sheet"><span class="pin-img" data-icon="sheet" data-icon-size="19"></span><em>Office 表格</em></button>
+          <button class="pin" data-app="office" data-arg="slide"><span class="pin-img" data-icon="slide" data-icon-size="19"></span><em>Office 演示</em></button>
+          <button class="pin" data-app="calc"><span class="pin-img" data-icon="calc" data-icon-size="19"></span><em>计算器</em></button>
+          <button class="pin" data-app="alarm"><span class="pin-img" data-icon="alarm" data-icon-size="19"></span><em>闹钟</em></button>
+          <button class="pin" data-app="calendar"><span class="pin-img" data-icon="cal" data-icon-size="19"></span><em>日历</em></button>
+          <button class="pin" data-app="sticky"><span class="pin-img" data-icon="sticky" data-icon-size="19"></span><em>便签</em></button>
+          <button class="pin" data-app="photo"><span class="pin-img" data-icon="image" data-icon-size="19"></span><em>图片工坊</em></button>
+          <button class="pin" data-app="video"><span class="pin-img" data-icon="film" data-icon-size="19"></span><em>视频工坊</em></button>
+          <button class="pin" data-app="export"><span class="pin-img" data-icon="download" data-icon-size="19"></span><em>导出中心</em></button>
+          <button class="pin" data-app="browser"><span class="pin-img ico-web" data-icon="web" data-icon-size="19"></span><em>浏览器</em></button>
           <button class="pin" data-app="explorer" data-arg="this-pc"><span class="pin-img ico-pc" data-icon="pc" data-icon-size="19"></span><em>此电脑</em></button>
           <button class="pin" data-app="notepad"><span class="pin-img ico-note" data-icon="note" data-icon-size="19"></span><em>记事本</em></button>
           <button class="pin" data-app="terminal"><span class="pin-img ico-term" data-icon="term" data-icon-size="19"></span><em>终端</em></button>
-          <button class="pin" data-app="browser"><span class="pin-img ico-web" data-icon="web" data-icon-size="19"></span><em>浏览器</em></button>
           <button class="pin" data-app="settings"><span class="pin-img ico-set" data-icon="set" data-icon-size="19"></span><em>设置</em></button>
           <button class="pin" data-app="about"><span class="pin-img ico-info" data-icon="info" data-icon-size="19"></span><em>关于</em></button>
-          <button class="pin" data-app="explorer" data-arg="documents"><span class="pin-img ico-doc" data-icon="doc" data-icon-size="19"></span><em>文档</em></button>
-          <button class="pin" data-app="recycle"><span class="pin-img ico-bin" data-icon="bin" data-icon-size="19"></span><em>回收站</em></button>
         </div>
       </div>
 
       <div class="start-block">
         <div class="start-head"><b>推荐项</b></div>
         <div class="reco" id="recoList">
-          <button class="reco-item" data-app="explorer" data-arg="documents"><span class="reco-ico ico-doc" data-icon="doc" data-icon-size="17"></span><div><b>欢迎使用 KRS.md</b><small>最近添加</small></div></button>
-          <button class="reco-item" data-app="about"><span class="reco-ico ico-info" data-icon="info" data-icon-size="17"></span><div><b>系统信息</b><small>Windows 11 专业版</small></div></button>
-          <button class="reco-item" data-app="settings" data-arg="personal"><span class="reco-ico ico-set" data-icon="set" data-icon-size="17"></span><div><b>个性化</b><small>壁纸与主题</small></div></button>
+          <button class="reco-item" data-app="office" data-arg="doc"><span class="reco-ico ico-doc" data-icon="doc" data-icon-size="17"></span><div><b>新建文档</b><small>可导出 DOCX</small></div></button>
+          <button class="reco-item" data-app="calendar"><span class="reco-ico" data-icon="cal" data-icon-size="17"></span><div><b>今日任务</b><small>提醒与节日</small></div></button>
+          <button class="reco-item" data-app="sticky"><span class="reco-ico" data-icon="sticky" data-icon-size="17"></span><div><b>便签墙</b><small>随手记</small></div></button>
         </div>
       </div>
 
       <div class="start-foot">
-        <button class="user-chip" id="userChip"><span class="avatar tiny"><span>K</span></span><b>KRS</b></button>
+        <button class="user-chip" id="userChip"><span class="avatar tiny"><span>K</span></span><b>Keray</b></button>
         <button class="power" id="powerBtn" aria-label="电源"><span data-icon="power" data-icon-size="17"></span></button>
       </div>
     </div>
@@ -166,10 +183,9 @@
         </button>
         <button class="tb-btn" id="searchBtn" aria-label="搜索"><span class="tb-ico" data-icon="search" data-icon-size="20"></span></button>
         <button class="tb-btn" id="taskViewBtn" aria-label="任务视图"><span class="tb-ico" data-icon="task" data-icon-size="20"></span></button>
-        <button class="tb-btn tb-app" data-app="explorer" data-arg="this-pc" aria-label="此电脑"><span class="tb-ico" data-icon="pc" data-icon-size="20"></span></button>
+        <button class="tb-btn tb-app" data-app="office" data-arg="doc" aria-label="Office"><span class="tb-ico" data-icon="doc" data-icon-size="20"></span></button>
         <button class="tb-btn tb-app" data-app="browser" aria-label="浏览器"><span class="tb-ico" data-icon="web" data-icon-size="20"></span></button>
-        <button class="tb-btn tb-app" data-app="notepad" aria-label="记事本"><span class="tb-ico" data-icon="note" data-icon-size="20"></span></button>
-        <button class="tb-btn tb-app" data-app="terminal" aria-label="终端"><span class="tb-ico" data-icon="term" data-icon-size="20"></span></button>
+        <button class="tb-btn tb-app" data-app="calendar" aria-label="日历"><span class="tb-ico" data-icon="cal" data-icon-size="20"></span></button>
         <button class="tb-btn tb-app" data-app="settings" aria-label="设置"><span class="tb-ico" data-icon="set" data-icon-size="20"></span></button>
       </div>
       <div class="tb-right">
@@ -190,12 +206,12 @@
     <div class="flyout calendar" id="calFlyout" hidden>
       <div class="cal-head"><b id="calMonth">--</b><span id="calTime"></span></div>
       <div class="cal-grid" id="calGrid"></div>
-      <div class="cal-foot"><span class="dot"></span> KRS 日历 · 本地时间</div>
+      <div class="cal-foot"><span class="dot"></span> Keray 日历 · 本地时间</div>
     </div>
 
     <!-- 系统托盘浮层 -->
     <div class="flyout tray-panel" id="trayFlyout" hidden>
-      <button class="tray-row" data-tray="wifi"><span data-icon="wifi" data-icon-size="16"></span><b>KRS-Net 5G</b><small>已连接</small></button>
+      <button class="tray-row" data-tray="wifi"><span data-icon="wifi" data-icon-size="16"></span><b>Keray-Net 5G</b><small>已连接</small></button>
       <div class="tray-row static"><span data-icon="volume" data-icon-size="16"></span><input type="range" min="0" max="100" value="62" id="volRange"><small id="volVal">62</small></div>
       <div class="tray-row static"><span data-icon="battery" data-icon-size="16"></span><b>电池 86%</b><small>约 5 小时</small></div>
       <div class="tray-row static"><span data-icon="moon" data-icon-size="16"></span><b>专注模式</b><small>关闭</small></div>
@@ -203,11 +219,15 @@
   </main>
 </div>
 
-<script src="assets/js/icons.js?v=20261206b"></script>
-<script src="assets/js/account.js?v=20261206b"></script>
-<script src="assets/js/fs.js?v=20261206b"></script>
-<script src="assets/js/apps.js?v=20261206b"></script>
-<script src="assets/js/desktop.js?v=20261206b"></script>
-<script src="assets/js/pointer.js?v=20261206b"></script>
+<script src="assets/js/icons.js?v=20261206g"></script>
+<script src="assets/js/account.js?v=20261206g"></script>
+<script src="assets/js/fs.js?v=20261206g"></script>
+<script src="assets/js/apps.js?v=20261206g"></script>
+<script src="assets/js/ooxml.js?v=20261206g"></script>
+<script src="assets/js/office.js?v=20261206g"></script>
+<script src="assets/js/apps2.js?v=20261206g"></script>
+<script src="assets/js/media.js?v=20261206g"></script>
+<script src="assets/js/desktop.js?v=20261206g"></script>
+<script src="assets/js/touch.js?v=20261206g"></script>
 </body>
 </html>

@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>KRS virtual pc · 浏览器里的 Windows 11 专业版</title>
-<meta name="description" content="KRS virtual pc —— 基于 Fluent 设计的 Cloud PC 体验站。浏览器即开即用，零依赖、可部署在 GitHub Pages 或 Cloudflare Pages，支持接入真实 Windows 11 主机。">
+<title>Keray OS · 浏览器里的自研桌面系统</title>
+<meta name="description" content="Keray OS 是一套自研的浏览器桌面系统：触屏优先、Office 三件套可导出 DOCX / XLSX / PPTX、计算器、闹钟、日历、便签、图片与视频工坊，零依赖、可免费部署在 GitHub Pages。">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/css/base.css?v=20261206b">
-<link rel="stylesheet" href="assets/css/landing.css?v=20261206b">
+<link rel="stylesheet" href="assets/css/base.css?v=20261206g">
+<link rel="stylesheet" href="assets/css/landing.css?v=20261206g">
 </head>
 <body class="landing">
 
@@ -18,37 +18,37 @@
     <span class="brand-mark" aria-hidden="true">
       <i></i><i></i><i></i><i></i>
     </span>
-    <span class="brand-text">KRS<em>virtual pc</em></span>
+    <span class="brand-text">Keray<em>OS</em></span>
   </a>
   <nav class="nav-links">
     <a href="#features">功能</a>
     <a href="#apps">内置应用</a>
     <a href="#deploy">免费部署</a>
-    <a href="#real">真实主机</a>
+    <a href="#note">边界说明</a>
   </nav>
   <div class="nav-cta">
     <a class="btn btn-ghost" href="desktop.html">在线体验</a>
-    <a class="btn btn-primary" href="desktop.html" data-boot>启动云电脑</a>
+    <a class="btn btn-primary" href="desktop.html" data-boot>启动 Keray OS</a>
   </div>
 </header>
 
 <main>
   <section class="hero">
     <div class="hero-copy">
-      <div class="pill"><span class="dot"></span>Windows 11 专业版 · Fluent 体验环境</div>
-      <h1>把你的桌面<br>放进浏览器</h1>
+      <div class="pill"><span class="dot"></span>自研桌面环境 · 触屏优先 · 1.0</div>
+      <h1>一台自己的<br>浏览器电脑</h1>
       <p class="lede">
-        KRS virtual pc 是一套可自托管的 Cloud PC 前端：居中任务栏、亚克力窗口、开始菜单、虚拟文件系统与终端，
-        全部由原生 HTML / CSS / JS 构建，<strong>零依赖、零构建、可免费部署</strong>。
-        注册后你的虚拟磁盘与设置只存在本机浏览器，按账号彼此隔离。
+        <strong>Keray OS</strong> 不模拟任何商业系统：它有自己的窗口模型、文件系统、账号与工作台。
+        手指直接点、拖、长按，不需要虚拟鼠标；文档、表格、演示都能编辑并导出成真正的
+        <code>.docx</code> / <code>.xlsx</code> / <code>.pptx</code>。全部原生 HTML / CSS / JS，<strong>零依赖、零构建、可免费部署</strong>。
       </p>
       <div class="hero-actions">
-        <a class="btn btn-primary btn-lg" href="desktop.html" data-boot>进入云电脑 <kbd>Win</kbd></a>
-        <a class="btn btn-soft btn-lg" href="#deploy">看部署方案</a>
+        <a class="btn btn-primary btn-lg" href="desktop.html" data-boot>进入 Keray OS</a>
+        <a class="btn btn-soft btn-lg" href="#apps">看内置应用</a>
       </div>
       <ul class="hero-meta">
         <li><b>0</b><span>第三方依赖</span></li>
-        <li><b>≈1s</b><span>首屏加载</span></li>
+        <li><b>11</b><span>内置应用</span></li>
         <li><b>¥0</b><span>托管费用</span></li>
       </ul>
     </div>
@@ -74,46 +74,61 @@
         </div>
         <div class="monitor-stand"></div>
       </div>
-      <div class="float-card fc-1"><span class="fc-ico">⚙</span><div><b>设置</b><small>个性化 · 系统</small></div></div>
-      <div class="float-card fc-2"><span class="fc-ico">🖥</span><div><b>此电脑</b><small>虚拟磁盘 · 按账号隔离</small></div></div>
+      <div class="float-card fc-1"><span class="fc-ico">📄</span><div><b>Keray Office</b><small>文档 · 表格 · 演示</small></div></div>
+      <div class="float-card fc-2"><span class="fc-ico">🖥</span><div><b>此电脑</b><small>本机磁盘 · 按账号隔离</small></div></div>
     </div>
   </section>
 
   <section id="features" class="section">
     <div class="section-head">
-      <h2>不是一张截图，是真的能点</h2>
-      <p>窗口可拖动、可最大化、可最小化到任务栏；设置会保存；文件真的能新建和读取。</p>
+      <h2>不是一张截图，是真的能干活</h2>
+      <p>窗口能拖、文件能存、表格能算、演示能放，导出的文件能在电脑上的 Office 里打开。</p>
     </div>
     <div class="grid-3">
       <article class="card">
-        <div class="card-ico">🪟</div>
-        <h3>Fluent 窗口系统</h3>
-        <p>亚克力标题栏、8px 圆角、焦点阴影、双击最大化和右下角缩放，触屏同样可用。</p>
+        <div class="card-ico">📄</div>
+        <h3>Keray Office 三件套</h3>
+        <p>富文本文档、带公式的表格、16:9 演示编辑。一键导出 DOCX / XLSX / PPTX，格式真实可被 Office 打开。</p>
+      </article>
+      <article class="card">
+        <div class="card-ico">👆</div>
+        <h3>纯触屏操作</h3>
+        <p>不再模拟鼠标：单指点按、拖动窗口、长按右键菜单全部是原生手势；横屏铺满，配一块不遮挡内容的自带键盘。</p>
       </article>
       <article class="card">
         <div class="card-ico">🗂</div>
         <h3>虚拟文件系统</h3>
-        <p>此电脑 / 桌面 / 文档 / 下载四个位置，新建、重命名、删除都落在浏览器本地存储里。</p>
+        <p>此电脑 / 桌面 / 文档 / 下载 / 图片五个位置，新建、重命名、删除都落在本机存储里，可一键打包导出 ZIP。</p>
       </article>
       <article class="card">
-        <div class="card-ico">⌨️</div>
-        <h3>可用终端</h3>
-        <p>PowerShell 风格提示符，支持 dir、cd、type、echo、winver、neofetch 等命令。</p>
+        <div class="card-ico">🧮</div>
+        <h3>计算器与闹钟</h3>
+        <p>支持括号、乘方、开方、百分比的表达式计算器；闹钟可设标签与开关，到点响铃并弹提醒。</p>
+      </article>
+      <article class="card">
+        <div class="card-ico">📅</div>
+        <h3>日历 · 任务 · 节日</h3>
+        <p>月视图 + 当日任务清单，到点提醒；内置公历节日与 2026–2032 年春节、中秋等农历节日对照。</p>
       </article>
       <article class="card">
         <div class="card-ico">🎨</div>
-        <h3>主题与壁纸</h3>
-        <p>浅色 / 深色一键切换，四套抽象壁纸随系统强调色变化，设置即时生效并持久化。</p>
+        <h3>图片 / 视频工坊</h3>
+        <p>亮度、对比、饱和、模糊、灰阶、复古滤镜，旋转翻转、比例裁剪、文字水印；视频可截帧、可导出 WebM 片段。</p>
       </article>
       <article class="card">
         <div class="card-ico">👤</div>
-        <h3>本机账号</h3>
-        <p>注册与登录、独立数据域、导出导入备份与删号清空，全部在浏览器里完成，不依赖后端。</p>
+        <h3>本机账号 · 数据分离</h3>
+        <p>注册、登录、游客三种进入方式；每个账号独立的磁盘与设置，互不可见，可导出 JSON 备份。</p>
       </article>
       <article class="card">
-        <div class="card-ico">📱</div>
-        <h3>手机横屏也像电脑</h3>
-        <p>旋转横屏自动压缩布局，开启「触控板」后用手指移动光标，轻点左键、长按右键，配虚拟键盘输入。</p>
+        <div class="card-ico">🌐</div>
+        <h3>浏览器与远程接入</h3>
+        <p>内置网页浏览器可打开外部站点；也能把任意主机的远程桌面网关接进来，真需要算力时再连。</p>
+      </article>
+      <article class="card">
+        <div class="card-ico">🖇</div>
+        <h3>导出到你的设备</h3>
+        <p>文档、表格、演示、图片、ZIP 打包都走浏览器下载，直接落到手机或电脑的下载目录。</p>
       </article>
     </div>
   </section>
@@ -124,32 +139,37 @@
       <p>开箱即用，全部离线运行，不请求任何第三方接口。</p>
     </div>
     <div class="app-strip">
+      <div class="app-chip"><span>📄</span><div><b>Keray Office</b><small>文档 · 表格 · 演示</small></div></div>
       <div class="app-chip"><span>🖥</span><div><b>此电脑</b><small>文件管理</small></div></div>
-      <div class="app-chip"><span>📝</span><div><b>记事本</b><small>纯文本编辑</small></div></div>
-      <div class="app-chip"><span>⌨️</span><div><b>终端</b><small>模拟 Shell</small></div></div>
-      <div class="app-chip"><span>⚙️</span><div><b>设置</b><small>主题 · 账户 · 系统</small></div></div>
       <div class="app-chip"><span>🌐</span><div><b>浏览器</b><small>书签与网关</small></div></div>
-      <div class="app-chip"><span>ℹ️</span><div><b>关于</b><small>版本信息</small></div></div>
+      <div class="app-chip"><span>🧮</span><div><b>计算器</b><small>表达式与历史</small></div></div>
+      <div class="app-chip"><span>⏰</span><div><b>闹钟</b><small>响铃与提醒</small></div></div>
+      <div class="app-chip"><span>📅</span><div><b>日历</b><small>任务 · 节日</small></div></div>
+      <div class="app-chip"><span>🗒</span><div><b>便签</b><small>彩色便签墙</small></div></div>
+      <div class="app-chip"><span>🖼</span><div><b>图片工坊</b><small>滤镜 · 裁剪</small></div></div>
+      <div class="app-chip"><span>🎬</span><div><b>视频工坊</b><small>截帧 · 片段</small></div></div>
+      <div class="app-chip"><span>⬇️</span><div><b>导出中心</b><small>下载与 ZIP</small></div></div>
+      <div class="app-chip"><span>⚙️</span><div><b>设置</b><small>主题 · 账户 · 系统</small></div></div>
     </div>
   </section>
 
   <section id="deploy" class="section">
     <div class="section-head">
-      <h2>三分钟上线，全程 0 元</h2>
-      <p>推荐 GitHub Pages：公开仓库 + GitHub Actions，push 即发布，不需要 Token、不需要绑卡。</p>
+      <h2>推送即上线，全程 0 元</h2>
+      <p>推荐 GitHub Pages：公开仓库 + GitHub Actions，push 后自动构建发布，不需要 Token、不需要绑卡。</p>
     </div>
     <ol class="steps">
       <li>
         <span class="step-n">1</span>
-        <div><h3>推到 GitHub</h3><p>把 <code>krs-virtual-pc/</code> 目录推到任意 public 仓库，仓库自带 <code>.github/workflows/pages.yml</code>。</p></div>
+        <div><h3>推到 GitHub</h3><p>把整个目录推到任意 public 仓库，仓库自带 <code>.github/workflows/pages.yml</code>。</p></div>
       </li>
       <li>
         <span class="step-n">2</span>
-        <div><h3>开启 Pages</h3><p> Settings → Pages → Source 选 <b>GitHub Actions</b>；之后每次 push 自动构建发布。</p></div>
+        <div><h3>开启 Pages</h3><p>Settings → Pages → Source 选 <b>GitHub Actions</b>；之后每次 push 自动发布。</p></div>
       </li>
       <li>
         <span class="step-n">3</span>
-        <div><h3>换成自己的域名（可选）</h3><p>也可以配 <code>CLOUDFLARE_API_TOKEN</code> 与 <code>CLOUDFLARE_ACCOUNT_ID</code>，让 <code>cloudflare.yml</code> 把同一份代码发到 <code>pages.dev</code>。</p></div>
+        <div><h3>换域名（可选）</h3><p>也可以配 <code>CLOUDFLARE_API_TOKEN</code> 与 <code>CLOUDFLARE_ACCOUNT_ID</code>，让 <code>cloudflare.yml</code> 把同一份代码发到 <code>pages.dev</code>。</p></div>
       </li>
     </ol>
     <div class="deploy-note">
@@ -158,27 +178,28 @@
     </div>
   </section>
 
-  <section id="real" class="section section-alt">
+  <section id="note" class="section section-alt">
     <div class="section-head">
-      <h2>想要真的 Windows 11？</h2>
-      <p>这一页是界面与交互层，跑在静态托管上——它不能执行 Windows 二进制。真实算力需要一台主机，下面是最省钱的做法。</p>
+      <h2>它是什么，不是什么</h2>
+      <p>说清楚边界，比许愿更重要。</p>
     </div>
     <div class="real-grid">
       <article class="card card-wide">
-        <h3>方案 A · 自有机房（推荐，长期 0 元）</h3>
-        <p>一台常开的 Windows 11 专业版电脑（家里旧笔记本即可）开启远程桌面，用 Cloudflare Tunnel 把 RDP 网关藏进隧道，不暴露公网 IP，也不需要公网端口。</p>
+        <h3>它是一套真实可用的工作界面</h3>
+        <p>窗口、文件、账号、Office 编辑、导出、日历提醒都是真逻辑，数据存在你浏览器的本机存储里，断网也能继续用。</p>
         <ul class="ticks">
-          <li>Cloudflare Tunnel 免费，自带域名与证书</li>
-          <li>Guacamole 做网页化 RDP / VNC 网关，浏览器直接连</li>
-          <li>访问口令 + Cloudflare Access 双重校验</li>
+          <li>文档/表格/演示导出为真实 Office 格式</li>
+          <li>图片与视频在本机处理，不上传服务器</li>
+          <li>每个账号的数据互相隔离</li>
         </ul>
       </article>
       <article class="card card-wide">
-        <h3>方案 B · 免费试用云主机</h3>
-        <p>Oracle Cloud Always Free、AWS / Azure 试用额度可以开 Windows 实例，但需绑卡、有期限，Windows 授权另计，不属于真正长期免费。</p>
+        <h3>它不是虚拟机，也不跑原生程序</h3>
+        <p>静态托管只能执行浏览器里的代码，无法运行 Windows / macOS 的桌面程序。需要真实算力时，用「远程网关」接一台你自己的主机（任意系统）。</p>
         <ul class="ticks">
-          <li>适合短期演示，不适合长期挂着</li>
-          <li>需要自行处理 RDP 安全组与授权</li>
+          <li>不预装、不分发任何第三方系统组件</li>
+          <li>数据随浏览器走，清缓存即消失</li>
+          <li>需要跨设备同步得自建后端或云存储</li>
         </ul>
       </article>
     </div>
@@ -186,22 +207,22 @@
 
   <section class="cta-final">
     <div>
-      <h2>现在就能开一台</h2>
+      <h2>现在就能开机</h2>
       <p>注册一个本机账号，或者直接游客进入——数据都只留在你自己的浏览器里。</p>
     </div>
-    <a class="btn btn-primary btn-lg" href="desktop.html" data-boot>启动 KRS virtual pc</a>
+    <a class="btn btn-primary btn-lg" href="desktop.html" data-boot>启动 Keray OS</a>
   </section>
 </main>
 
 <footer class="foot">
   <div class="foot-brand">
     <span class="brand-mark small" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-    <span>KRS virtual pc</span>
+    <span>Keray OS</span>
   </div>
-  <p>非微软官方产品。Windows 及相关名称为 Microsoft Corporation 的商标，本站仅作界面体验与技术演示用途。</p>
-  <p class="foot-links"><a href="desktop.html">在线体验</a><a href="#deploy">部署文档</a><a href="#real">真实主机接入</a><a href="legal/terms.html">用户协议</a><a href="legal/privacy.html">隐私说明</a></p>
+  <p>Keray OS 为自研浏览器桌面系统，与 Microsoft、Apple 等公司的商业操作系统无隶属、无授权、无关联。</p>
+  <p class="foot-links"><a href="desktop.html">在线体验</a><a href="#deploy">部署文档</a><a href="#note">边界说明</a><a href="legal/terms.html">用户协议</a><a href="legal/privacy.html">隐私说明</a></p>
 </footer>
 
-<script src="assets/js/landing.js?v=20261206b" defer></script>
+<script src="assets/js/landing.js?v=20261206g" defer></script>
 </body>
 </html>
