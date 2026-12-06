@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>隐私说明 · KRS virtual pc</title>
+<meta name="description" content="KRS virtual pc 隐私说明：数据仅存本机、账号口令本地散列、无第三方追踪。">
+<link rel="icon" href="../assets/img/favicon.svg">
+<link rel="stylesheet" href="../assets/css/base.css?v=20261206b">
+<link rel="stylesheet" href="../assets/css/legal.css?v=20261206b">
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="brand" href="../index.html"><span class="brand-logo">KRS</span> KRS virtual pc</a>
+    <a class="back" href="../desktop.html">进入桌面 →</a>
+  </div>
+
+  <h1>隐私说明</h1>
+  <div class="meta">版本 1.0 · 生效日期 2026 年 12 月 6 日</div>
+
+  <div class="note">
+    <b>一句话概括：</b>本站没有后端数据库。你的账号、文件、设置都存放在你浏览器的 <code>localStorage</code> 里，不会上传到服务器，我们看不到，也无法替你恢复。
+  </div>
+
+  <h2>一、我们在本地保存什么</h2>
+  <ul>
+    <li><strong>账号表</strong>（键 <code>krs.accounts.v1</code>）：用户名、账号标识、随机盐、口令散列值、创建与最近登录时间、协议同意记录。</li>
+    <li><strong>会话</strong>（键 <code>krs.session.v1</code>）：当前登录的账号标识、昵称与登录时间。</li>
+    <li><strong>虚拟磁盘</strong>（键 <code>krs.fs.v1::账号标识</code>）：你在记事本、终端等应用中创建的文件与目录。</li>
+    <li><strong>外观设置</strong>（键 <code>krs.prefs.v1::账号标识</code>）：墙纸、主题色等偏好。</li>
+  </ul>
+  <p>这些数据按账号隔离：不同账号、以及游客模式，各自有独立的存储空间，互相不可见。</p>
+
+  <h2>二、口令如何保存</h2>
+  <p>本站不对口令做明文存储：使用浏览器内置的 PBKDF2-SHA256 对“随机盐 + 口令”做 1200 次迭代派生，仅保存派生结果。当浏览器处于非安全上下文（例如非常规的局域网访问）而无法调用该算法时，会降级为本地弱散列，并在散列值前加 <code>w</code> 标记。无论哪种方式，<strong>口令一旦遗忘都无法找回</strong>，只能删除账号后重新注册。</p>
+
+  <h2>三、我们不做的事</h2>
+  <ul>
+    <li>不设置服务器端日志，不收集你的文件内容；</li>
+    <li>不接入第三方统计、广告或行为分析脚本；</li>
+    <li>不使用 Cookie 做跨站追踪（本站只使用 localStorage 做本地状态保存）；</li>
+    <li>不向任何第三方出售、共享你的数据。</li>
+  </ul>
+
+  <h2>四、你的控制权</h2>
+  <div class="card">
+    <ul>
+      <li><strong>查看</strong>：设置 → 账户，可看到当前账号名称、创建时间与数据占用大小。</li>
+      <li><strong>导出</strong>：设置 → 账户 → 导出备份，得到一份 JSON，可自行保管或迁移到其他设备。</li>
+      <li><strong>删除</strong>：设置 → 账户 → 清空数据（保留账号）或删除此账号（连同文件一并移除）。</li>
+      <li><strong>彻底清除</strong>：在浏览器设置中清除本站站点数据，等效于格式化这台“虚拟电脑”。</li>
+    </ul>
+  </div>
+
+  <h2>五、数据丢失的风险</h2>
+  <p>由于数据完全依赖本机浏览器，以下情况会导致数据不可恢复：清除浏览器缓存或站点数据、使用无痕/隐私模式、更换设备或浏览器、浏览器自身清理策略（部分浏览器会对长期未访问站点的存储做回收）。请对重要内容使用导出备份。</p>
+
+  <h2>六、未成年人</h2>
+  <p>若你未满 14 周岁，应在监护人陪同下阅读本说明并使用本站。本站不主动收集任何年龄、身份或联系方式信息。</p>
+
+  <h2>七、变更与联系</h2>
+  <p>本说明更新时会同步修改版本号与生效日期。如对数据处理方式有疑问，可通过项目仓库提交 Issue 的方式联系开发者。</p>
+
+  <footer>
+    <a href="terms.html">用户协议</a>
+    <a href="privacy.html">隐私说明</a>
+    <a href="../index.html">返回官网</a>
+    <span>© 2026 KRS virtual pc</span>
+  </footer>
+</div>
+</body>
+</html>
