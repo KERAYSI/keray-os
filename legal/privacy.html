@@ -27,7 +27,7 @@
   <ul>
     <li><strong>账号表</strong>（键 <code>krs.accounts.v1</code>）：用户名、账号标识、随机盐、口令散列值、创建与最近登录时间、协议同意记录。</li>
     <li><strong>会话</strong>（键 <code>krs.session.v1</code>）：当前登录的账号标识、昵称与登录时间。</li>
-    <li><strong>虚拟磁盘</strong>（键 <code>krs.fs.v1::账号标识</code>）：你在记事本、终端等应用中创建的文件与目录。</li>
+    <li><strong>虚拟磁盘</strong>（键 <code>krs.fs.v3::账号标识</code>）：你在记事本、终端等应用中创建的文件与目录。</li>
     <li><strong>外观设置</strong>（键 <code>krs.prefs.v1::账号标识</code>）：墙纸、主题色等偏好。</li>
   </ul>
   <p>这些数据按账号隔离：不同账号、以及游客模式，各自有独立的存储空间，互相不可见。</p>
