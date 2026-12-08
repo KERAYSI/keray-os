@@ -81,7 +81,6 @@ krs-virtual-pc/
 │     ├─ media.js             图片工坊 / 视频工坊 / 导出中心
 │     ├─ desktop.js           桌面、窗口管理、任务栏、开始菜单
 │     ├─ touch.js             触屏层与自带键盘
-│     ├─ pointer.js           旧版虚拟鼠标（当前不加载，保留备用）
 │     └─ landing.js           落地页交互
 └─ .github/workflows/
    ├─ pages.yml               GitHub Pages 自动部署
