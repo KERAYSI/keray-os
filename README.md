@@ -32,7 +32,7 @@
 ## 本地运行
 
 ```bash
-cd krs-virtual-pc
+cd keray-os
 python3 -m http.server 8000 --bind 127.0.0.1
 # 打开 http://127.0.0.1:8000/
 ```
@@ -55,7 +55,7 @@ python3 -m http.server 8000 --bind 127.0.0.1
 ## 目录结构
 
 ```
-krs-virtual-pc/
+keray-os/
 ├─ index.html                 落地页
 ├─ desktop.html               桌面系统入口
 ├─ _headers                   静态托管响应头
